@@ -1,199 +1,160 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-05T00:00:00.000Z",
+  "generatedAt": "2026-11-26T00:00:00.000Z",
   "title": "Design System: uExel",
   "extensions": {
     "colorMeta": {
-      "signal-blue": {
-        "role": "primary",
-        "displayName": "Signal Blue",
-        "canonical": "#0b7ec9",
-        "tonalRamp": ["#041f30", "#063a56", "#08557c", "#0a70a2", "#0b7ec9", "#3a9bd6", "#7fc0e6", "#cfe8f7"]
-      },
-      "signal-blue-btn": {
-        "role": "primary-on-fill",
-        "displayName": "Signal Blue (Button)",
-        "canonical": "#0972b8",
-        "tonalRamp": ["#031c2c", "#053450", "#074c74", "#086598", "#0972b8", "#3593c9", "#78b9df", "#c9e2f2"]
-      },
-      "signal-blue-dark": {
-        "role": "primary-hover",
-        "displayName": "Signal Blue (Dark)",
-        "canonical": "#075a93",
-        "tonalRamp": ["#02141f", "#04263a", "#053855", "#064970", "#075a93", "#2f7fb0", "#75abcd", "#c6dfee"]
-      },
-      "deep-navy": {
-        "role": "secondary",
-        "displayName": "Deep Navy",
-        "canonical": "#0d3a5c",
-        "tonalRamp": ["#040f18", "#081d2e", "#0b2a44", "#0e3352", "#0d3a5c", "#3a5f7c", "#7d97ac", "#c8d5de"]
-      },
-      "midnight-navy": {
-        "role": "secondary-deep",
-        "displayName": "Midnight Navy",
-        "canonical": "#0a2e49",
-        "tonalRamp": ["#020c14", "#051625", "#071f34", "#082742", "#0a2e49", "#33556d", "#7691a2", "#c4d3dc"]
-      },
-      "near-black": {
-        "role": "neutral-surface-dark",
-        "displayName": "Near-Black",
-        "canonical": "#0a0d11",
-        "tonalRamp": ["#000000", "#050608", "#0a0d11", "#1c2027", "#3a4048", "#5c636c", "#8b929a", "#c9cdd2"]
-      },
-      "ink": {
-        "role": "neutral-text",
-        "displayName": "Ink",
-        "canonical": "#0b0f14",
-        "tonalRamp": ["#000000", "#060709", "#0b0f14", "#1d2129", "#3b414b", "#5d646e", "#8c929c", "#cacdd3"]
-      },
-      "frost-sky": {
-        "role": "neutral-surface-light",
-        "displayName": "Frost Sky",
-        "canonical": "#eaf4fd",
-        "tonalRamp": ["#0a1b26", "#1c3a4d", "#3a6076", "#6b93a5", "#a7c7d5", "#d3e6ee", "#eaf4fd", "#f8fbfe"]
-      },
-      "soft-sky": {
-        "role": "neutral-border-accent",
-        "displayName": "Soft Sky",
-        "canonical": "#cfe6fa",
-        "tonalRamp": ["#092635", "#194456", "#376a7d", "#6597a8", "#9dc0cf", "#cfe6fa", "#e4f2fc", "#f5fafd"]
-      },
-      "offwhite": {
-        "role": "neutral-surface",
-        "displayName": "Offwhite",
-        "canonical": "#f5f8fc",
-        "tonalRamp": ["#14161a", "#2b2e33", "#54585f", "#83878e", "#b4b8bd", "#dcdfe3", "#f5f8fc", "#fbfcfe"]
-      },
-      "slate": {
-        "role": "neutral-text-body",
-        "displayName": "Slate",
-        "canonical": "#5b6472",
-        "tonalRamp": ["#0e1013", "#1e2126", "#333740", "#484d57", "#5b6472", "#818994", "#aeb4bb", "#dadde0"]
-      },
-      "steel-gray": {
-        "role": "neutral-text-secondary",
-        "displayName": "Steel Gray",
-        "canonical": "#8b96a3",
-        "tonalRamp": ["#171a1d", "#2c3136", "#494f57", "#666d76", "#8b96a3", "#a9b2bc", "#c7cdd4", "#e5e8ec"]
-      }
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0a0d11", "tonalRamp": ["#0a0d11", "#1a1f26", "#2c333c", "#454d58", "#646d79", "#8a929c", "#b7bdc4", "#e6e9ec"] },
+      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "#096dd9", "tonalRamp": ["#02213f", "#043a6c", "#06549d", "#096dd9", "#3d8ee3", "#76b0ec", "#b3d3f5", "#e6f0fc"] },
+      "deep-navy": { "role": "secondary", "displayName": "Deep Navy", "canonical": "#0d3a5c", "tonalRamp": ["#05172a", "#0a2e49", "#0d3a5c", "#2b5779", "#557b98", "#86a2b8", "#bccbd7", "#e9eff4"] },
+      "midnight-navy": { "role": "secondary", "displayName": "Midnight Navy", "canonical": "#0a2e49", "tonalRamp": ["#041321", "#0a2e49", "#14446a", "#2f5d82", "#5a7f9c", "#8ba5b9", "#bfcfdb", "#ebf0f5"] },
+      "cobalt-hover": { "role": "primary-hover", "displayName": "Cobalt Hover", "canonical": "#1d4ed8", "tonalRamp": ["#0c1f57", "#14328f", "#1e40af", "#1d4ed8", "#4b74e3", "#829ff0", "#bccdf8", "#eaf0fe"] },
+      "cobalt-pressed": { "role": "primary-active", "displayName": "Cobalt Pressed", "canonical": "#1e40af", "tonalRamp": ["#0b1a4a", "#132a78", "#1e40af", "#3457c4", "#5f7ad3", "#8ea2e1", "#c1cdf0", "#eceffb"] },
+      "sky-tint": { "role": "accent-on-dark", "displayName": "Sky Tint", "canonical": "#5fb3e6", "tonalRamp": ["#0d3550", "#175a85", "#2a84bc", "#5fb3e6", "#82c4ec", "#a7d6f2", "#cde8f8", "#eef7fd"] },
+      "frost": { "role": "tint", "displayName": "Frost", "canonical": "#cee2f7", "tonalRamp": ["#1c3a5a", "#3a628e", "#6d94bf", "#a3c3e6", "#cee2f7", "#dae9f9", "#e8f1fb", "#f5f9fd"] },
+      "sky": { "role": "tint", "displayName": "Sky", "canonical": "#dae9f9", "tonalRamp": ["#1f3e60", "#406995", "#7499c4", "#a9c8ea", "#cee2f7", "#dae9f9", "#e9f2fc", "#f6fafe"] },
+      "frost-soft": { "role": "tint", "displayName": "Frost Soft", "canonical": "#edf4fc", "tonalRamp": ["#24456a", "#47709d", "#7a9fca", "#adcbed", "#d2e4f8", "#e1edfa", "#edf4fc", "#f8fbfe"] },
+      "cloud": { "role": "neutral", "displayName": "Cloud", "canonical": "#f5f8fc", "tonalRamp": ["#2a3a4c", "#4d6074", "#7a8ca0", "#a9b8c8", "#d3dde8", "#e6edf5", "#f5f8fc", "#fbfcfe"] },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#1a1a1a", "#3d3d3d", "#666666", "#8f8f8f", "#b8b8b8", "#dedede", "#f2f2f2", "#ffffff"] },
+      "slate": { "role": "neutral", "displayName": "Slate", "canonical": "#374151", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#d1d5db", "#f3f4f6"] },
+      "steel": { "role": "neutral", "displayName": "Steel", "canonical": "#4b5563", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#d1d5db", "#f3f4f6"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#e5e7eb", "tonalRamp": ["#1f2937", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#e5e7eb", "#f3f4f6", "#f9fafb"] },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#d5dbe3", "tonalRamp": ["#232b36", "#3f4a58", "#66738a", "#95a1b1", "#bcc5d0", "#d5dbe3", "#e8ecf1", "#f6f8fa"] },
+      "hairline-hover": { "role": "neutral", "displayName": "Hairline Hover", "canonical": "#c6d9ee", "tonalRamp": ["#1c3654", "#365c86", "#5f86b2", "#94b3d6", "#c6d9ee", "#dae6f4", "#ebf2f9", "#f7fafd"] },
+      "on-dark": { "role": "neutral-on-dark", "displayName": "On Dark", "canonical": "#c3cfdb", "tonalRamp": ["#1d2833", "#394a5b", "#5d7185", "#8698ab", "#a9b8c7", "#c3cfdb", "#dfe6ed", "#f4f7f9"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline only." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles, paired with the Signal Blue arrow glyph." },
-      "title": { "displayName": "Title", "purpose": "Card and flip-card titles, tight leading." },
-      "body": { "displayName": "Body", "purpose": "Default paragraph copy." },
-      "label": { "displayName": "Label", "purpose": "Eyebrow micro-copy, uppercase, wide letter-spacing." }
+      "display": { "displayName": "Display", "purpose": "Hero H1 only; sentence case with one rotating serif accent word." },
+      "headline": { "displayName": "Headline", "purpose": "Every section H2; one serif accent word each." },
+      "accent": { "displayName": "Serif Accent", "purpose": "Instrument Serif italic in signal blue (sky tint on navy); one word per heading, scaled 1.1em of its parent." },
+      "stat": { "displayName": "Stat", "purpose": "Proof numerals with tabular figures; unit glyph set in the serif accent." },
+      "title": { "displayName": "Title", "purpose": "Card and story-card titles." },
+      "body": { "displayName": "Body", "purpose": "Running text in slate." },
+      "lede": { "displayName": "Lede", "purpose": "Section and hero intros, max 36em." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Card copy in steel." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked tier: section eyebrows (blue), card kickers (blue), strip captions, menu and footer labels (steel). Kept by explicit user decision as reference grammar." }
     },
     "shadows": [
-      { "name": "cta-glow", "value": "0 10px 30px -8px rgba(11, 126, 201, 0.55)", "purpose": "Colored glow under the primary CTA button." },
-      { "name": "card-lift", "value": "0 30px 60px -25px rgba(11, 15, 20, 0.25)", "purpose": "Ambient diffuse lift under flip-cards and similar elevated cards." },
-      { "name": "popover-lift", "value": "0 20px 40px -20px rgba(11, 15, 20, 0.3)", "purpose": "Floating dropdown/popover panels (e.g. budget select)." }
+      { "name": "lift", "value": "0 24px 48px -28px rgba(13, 58, 92, 0.32), 0 2px 6px -2px rgba(10, 13, 17, 0.05)", "purpose": "Hover state of every hairline card." },
+      { "name": "console", "value": "0 40px 80px -36px rgba(13, 58, 92, 0.38), 0 2px 8px -2px rgba(10, 13, 17, 0.06)", "purpose": "The always-raised hero delivery console." },
+      { "name": "showcase", "value": "0 50px 90px -50px rgba(10, 46, 73, 0.85)", "purpose": "Navy CTA card; the practice panel uses 0 40px 70px -40px rgba(10,46,73,0.7)." },
+      { "name": "menu", "value": "0 30px 60px -24px rgba(13, 58, 92, 0.3)", "purpose": "Mega-menu dropdown." },
+      { "name": "button-dark", "value": "0 10px 22px -12px rgba(10, 13, 17, 0.55)", "purpose": "Dark pill at rest." },
+      { "name": "button-dark-hover", "value": "0 14px 30px -12px rgba(29, 78, 216, 0.6)", "purpose": "Dark pill on hover, cobalt-tinted." },
+      { "name": "tab-selected", "value": "0 1px 2px rgba(10, 13, 17, 0.06), 0 6px 16px -8px rgba(13, 58, 92, 0.3)", "purpose": "Selected tab pill inside the tray." }
     ],
     "motion": [
-      { "name": "flip-ease", "value": "transform 1s ease", "purpose": "3D card flip on the We Work With service cards." },
-      { "name": "btn-ease", "value": "transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease", "purpose": "Default button hover/press transition." },
-      { "name": "accordion-ease", "value": "grid-template-rows 0fr -> 1fr", "purpose": "Featured Work row expand/collapse." }
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The single easing curve for all transitions and reveals." },
+      { "name": "reveal", "value": "opacity 0.9s, translateY(20px) 1s, blur(6px) 0.9s; stagger 75ms", "purpose": "Scroll reveal: content rises out of a slight blur." },
+      { "name": "hover-state", "value": "0.3s color/border, 0.4-0.45s shadow/transform", "purpose": "Card and button hover." },
+      { "name": "pulse", "value": "ping 2.4s infinite", "purpose": "Live dot on eyebrow chips and the LIVE badge." },
+      { "name": "marquee", "value": "38s linear infinite, pauses on hover", "purpose": "Partner and stack logo strips." }
     ],
     "breakpoints": [
-      { "name": "tablet", "value": "980px" },
-      { "name": "mobile", "value": "768px" }
+      { "name": "mobile", "value": "640px" },
+      { "name": "tablet", "value": "960px" },
+      { "name": "laptop", "value": "1100px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Dark Pill Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Main CTA action ('Book A Call'). Pill-shaped, Signal Blue (Button) fill, tinted glow shadow.",
-      "html": "<button class=\"ds-btn-primary\">Book A Call</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 16px 34px; border-radius: 999px; border: none; cursor: pointer; background: #0972b8; color: #fff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 10px 30px -8px rgba(11, 126, 201, 0.55); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; } .ds-btn-primary:hover { background: #075a93; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid #7fc0e6; outline-offset: 2px; }"
+      "refersTo": "button-dark",
+      "description": "Primary action: ink pill that turns cobalt on hover.",
+      "html": "<button class=\"ds-btn ds-btn-dark\">Book a call <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; cursor: pointer; transition: background-color .3s cubic-bezier(0.16,1,0.3,1), border-color .3s cubic-bezier(0.16,1,0.3,1), box-shadow .3s cubic-bezier(0.16,1,0.3,1), transform .3s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { width: 16px; height: 16px; transition: transform .35s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:focus-visible { outline: 2px solid #096dd9; outline-offset: 3px; } .ds-btn-dark { background: #0a0d11; color: #fff; box-shadow: 0 10px 22px -12px rgba(10,13,17,0.55); } .ds-btn-dark:hover { background: #1d4ed8; box-shadow: 0 14px 30px -12px rgba(29,78,216,0.6); transform: translateY(-1px); } .ds-btn-dark:active { background: #1e40af; transform: translateY(0); }"
     },
     {
-      "name": "Ghost Button",
+      "name": "Line Pill Button",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Secondary action on light surfaces.",
-      "html": "<button class=\"ds-btn-ghost\">Learn More</button>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 16px 34px; border-radius: 999px; border: none; cursor: pointer; background: #fff; color: #0b0f14; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.25s ease; } .ds-btn-ghost:hover { background: #eaf4fd; } .ds-btn-ghost:focus-visible { outline: 2px solid #0972b8; outline-offset: 2px; }"
+      "refersTo": "button-line",
+      "description": "Secondary action on light grounds.",
+      "html": "<button class=\"ds-btn-line\">Explore our work</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a0d11; border: 1px solid #d5dbe3; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: border-color .3s cubic-bezier(0.16,1,0.3,1), transform .3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-line:hover { border-color: #0a0d11; transform: translateY(-1px); } .ds-btn-line:focus-visible { outline: 2px solid #096dd9; outline-offset: 3px; }"
     },
     {
-      "name": "Data Tag Chip",
-      "kind": "chip",
-      "refersTo": "tag-chip",
-      "description": "Sharp-cornered capability label, deliberately opposed to the pill buttons.",
-      "html": "<span class=\"ds-tag-chip\">MVP Development</span>",
-      "css": ".ds-tag-chip { display: inline-block; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; padding: 9px 16px; border-radius: 0; background: #fff; color: #0d3a5c; border: 1px solid #cfe6fa; }"
-    },
-    {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input-field",
-      "description": "Contact form field shell; no distinct focus treatment currently exists in source.",
-      "html": "<div class=\"ds-field\"><input class=\"ds-field-input\" type=\"text\" placeholder=\"First Name\" /></div>",
-      "css": ".ds-field { background: #fff; border-radius: 14px; border: 1px solid rgba(11, 15, 20, 0.1); padding: 18px 22px; } .ds-field-input { width: 100%; border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 16px; color: #0b0f14; } .ds-field-input::placeholder { color: #8b96a3; }"
-    },
-    {
-      "name": "Sticky Nav Link",
+      "name": "Navigation Bar",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Header navigation item on the translucent, blurred sticky header.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Services</a></nav>",
-      "css": ".ds-nav { background: rgba(10, 13, 17, 0.92); padding: 16px 24px; border-radius: 10px; } .ds-nav-link { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #d7dce1; text-decoration: none; transition: color 0.2s ease; } .ds-nav-link:hover { color: #0b7ec9; }"
+      "description": "Translucent sticky bar with pill links and a small dark CTA.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">uExel</span><div class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link\">Services</a><a href=\"#\" class=\"ds-nav-link\">Case Studies</a><a href=\"#\" class=\"ds-nav-link\">About</a></div><a href=\"#\" class=\"ds-nav-cta\">Book a Call</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; padding: 0 24px; background: rgba(255,255,255,0.86); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid #e5e7eb; font-family: 'Poppins', system-ui, sans-serif; } .ds-nav-logo { font-weight: 600; color: #0a0d11; font-size: 20px; } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-link { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: #374151; text-decoration: none; transition: color .2s ease, background-color .2s ease; } .ds-nav-link:hover { color: #0a0d11; background: #f5f8fc; } .ds-nav-link:focus-visible { outline: 2px solid #096dd9; outline-offset: 3px; } .ds-nav-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: #0a0d11; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .3s cubic-bezier(0.16,1,0.3,1); } .ds-nav-cta:hover { background: #1d4ed8; }"
     },
     {
-      "name": "Tilted Expertise Card",
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static capability or tech tag.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">HL7 / FHIR</span><span class=\"ds-chip\">HIPAA</span><span class=\"ds-chip\">React Native</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: #f5f8fc; border: 1px solid #dae9f9; font-family: 'Poppins', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #0d3a5c; line-height: 1.2; }"
+    },
+    {
+      "name": "Pill Tabs",
+      "kind": "custom",
+      "refersTo": "tab",
+      "description": "Segmented pill tray; selected tab is a raised white pill.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Startups</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Enterprises</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Healthcare</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 4px; padding: 5px; background: #f5f8fc; border: 1px solid #e5e7eb; border-radius: 999px; } .ds-tab { height: 42px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font-family: 'Poppins', system-ui, sans-serif; font-size: 14.5px; font-weight: 500; color: #4b5563; cursor: pointer; transition: background-color .3s cubic-bezier(0.16,1,0.3,1), color .3s ease, box-shadow .3s ease; } .ds-tab:hover { color: #0a0d11; } .ds-tab:focus-visible { outline: 2px solid #096dd9; outline-offset: 3px; } .ds-tab[aria-selected=\"true\"] { background: #fff; color: #0a0d11; box-shadow: 0 1px 2px rgba(10,13,17,0.06), 0 6px 16px -8px rgba(13,58,92,0.3); }"
+    },
+    {
+      "name": "Service Card",
       "kind": "card",
-      "refersTo": "signature-tilted-card",
-      "description": "Signature component: rotated card (±8°) used for browsable expertise/option groupings. Dark variant shown.",
-      "html": "<div class=\"ds-exp-card ds-exp-card--dark\"><h3 class=\"ds-exp-card-title\">AI &amp; Automation<br /><span class=\"ds-exp-card-num\">002</span></h3><p class=\"ds-exp-card-copy\">We build intelligent automation and AI-powered features using modern LLM and machine-learning tooling.</p></div>",
-      "css": ".ds-exp-card { width: 400px; height: 500px; border-radius: 12px; padding: 32px 30px; display: flex; flex-direction: column; font-family: 'Inter', sans-serif; } .ds-exp-card--dark { background: linear-gradient(160deg, #0d3a5c, #061a2b); color: #fff; transform: rotate(8deg); } .ds-exp-card-title { font-family: 'Abel', sans-serif; font-size: 32px; line-height: 1.05; margin: 0 0 16px; text-transform: uppercase; } .ds-exp-card-num { color: #5fb3e6; } .ds-exp-card-copy { font-size: 14px; line-height: 1.5; color: #c7cdd4; }"
+      "refersTo": "card",
+      "description": "Hairline card, flat at rest, lifts on hover with a corner arrow.",
+      "html": "<a href=\"#\" class=\"ds-card\"><span class=\"ds-card-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0d3a5c\" stroke-width=\"1.6\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path stroke=\"#096dd9\" d=\"M8 10l-2 2 2 2M16 10l2 2-2 2\"/></svg></span><svg class=\"ds-card-corner\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg><h3>Custom Software Development</h3><p>Bespoke web and enterprise systems, designed around your workflows and built to scale.</p></a>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; max-width: 360px; padding: 26px 26px 28px; background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; text-decoration: none; font-family: 'Poppins', system-ui, sans-serif; transition: border-color .3s ease, box-shadow .45s cubic-bezier(0.16,1,0.3,1), transform .45s cubic-bezier(0.16,1,0.3,1); } .ds-card:hover { border-color: #c6d9ee; box-shadow: 0 24px 48px -28px rgba(13,58,92,0.32), 0 2px 6px -2px rgba(10,13,17,0.05); transform: translateY(-3px); } .ds-card:focus-visible { outline: 2px solid #096dd9; outline-offset: 3px; } .ds-card-ic { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: #edf4fc; border: 1px solid rgba(9,109,217,0.1); transition: background-color .4s ease; } .ds-card:hover .ds-card-ic { background: #dae9f9; } .ds-card-ic svg { width: 28px; height: 28px; } .ds-card-corner { position: absolute; top: 26px; right: 24px; width: 18px; height: 18px; color: #9aa7b5; transition: color .3s ease, transform .4s cubic-bezier(0.16,1,0.3,1); } .ds-card:hover .ds-card-corner { color: #096dd9; transform: translate(3px,-3px); } .ds-card h3 { margin: 24px 0 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.012em; color: #0a0d11; } .ds-card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.68; color: #4b5563; }"
     },
     {
-      "name": "Flip Card",
+      "name": "Section Head",
       "kind": "custom",
-      "refersTo": "flip-card",
-      "description": "3D-flipping service card (front: navy gradient; back: white detail face). Front face shown at rest.",
-      "html": "<div class=\"ds-flip-card\"><div class=\"ds-flip-front\"><div class=\"ds-flip-num\">002.</div><div class=\"ds-flip-title\">Enterprises</div></div></div>",
-      "css": ".ds-flip-card { perspective: 1600px; min-height: 440px; width: 320px; } .ds-flip-front { position: relative; height: 100%; border-radius: 10px; padding: 38px 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; overflow: hidden; box-shadow: 0 30px 60px -25px rgba(11, 15, 20, 0.25); background: radial-gradient(circle at 30% 20%, rgba(11,126,201,0.9), transparent 55%), radial-gradient(circle at 75% 70%, rgba(13,58,92,0.95), transparent 60%), linear-gradient(135deg, #0a2e49, #061a2b); } .ds-flip-num { font-family: 'Abel', sans-serif; font-size: 30px; color: #5fb3e6; } .ds-flip-title { font-family: 'Abel', sans-serif; font-size: 32px; margin-top: 2px; }"
+      "refersTo": "eyebrow",
+      "description": "Eyebrow label, sentence-case headline with one serif accent word, and a right-aligned lede.",
+      "html": "<div class=\"ds-head\"><div><span class=\"ds-eyebrow\">What we build</span><h2 class=\"ds-h2\">Services built around <span class=\"ds-accent\">your</span> business.</h2></div><p class=\"ds-lede\">End-to-end engineering across the disciplines that matter, from product strategy to launch.</p></div>",
+      "css": ".ds-head { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 32px 64px; align-items: end; font-family: 'Poppins', system-ui, sans-serif; } .ds-eyebrow { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #096dd9; margin-bottom: 16px; } .ds-h2 { margin: 0; font-size: clamp(30px, 3.5vw, 44px); font-weight: 600; line-height: 1.14; letter-spacing: -0.02em; color: #0a0d11; text-wrap: balance; } .ds-accent { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #096dd9; font-size: 1.1em; line-height: 1; letter-spacing: -0.005em; } .ds-lede { justify-self: end; max-width: 30em; margin: 0; font-size: 16.5px; line-height: 1.7; color: #374151; }"
     },
     {
-      "name": "Accordion Row",
+      "name": "Navy CTA Card",
       "kind": "custom",
-      "refersTo": "work-row",
-      "description": "Featured Work list row: no card chrome, expands via grid-template-rows transition.",
-      "html": "<div class=\"ds-work-row\"><div class=\"ds-work-name\">ABC</div><div class=\"ds-work-meta\">USA</div><div class=\"ds-work-meta\">Product Design</div><div class=\"ds-work-idx\">001</div><div class=\"ds-work-arrow\">↘</div></div>",
-      "css": ".ds-work-row { display: grid; grid-template-columns: 1fr auto auto auto auto; align-items: center; gap: 24px; padding: 32px 0; border-top: 1px solid rgba(255,255,255,0.08); background: #0a0d11; color: #fff; } .ds-work-name { font-family: 'Abel', sans-serif; font-size: 40px; text-transform: uppercase; } .ds-work-meta { font-family: 'Inter', sans-serif; font-size: 14px; color: #c7cdd4; } .ds-work-idx, .ds-work-arrow { font-family: 'Abel', sans-serif; font-size: 18px; color: #7d8590; }"
+      "refersTo": "navy-showcase",
+      "description": "Closing call-to-action: navy gradient, blue corner glow, masked blueprint grid, sky-tint accent.",
+      "html": "<section class=\"ds-cta\"><span class=\"ds-cta-pill\"><i></i>Let's talk</span><h2>Have a project in <span class=\"ds-cta-accent\">mind?</span> Let's talk about it.</h2><p>Tell us what you're building; we'll get back to you within one business day.</p><a href=\"#\" class=\"ds-cta-btn\">Book a call</a></section>",
+      "css": ".ds-cta { position: relative; overflow: hidden; padding: 64px 56px; border-radius: 30px; color: #c3cfdb; font-family: 'Poppins', system-ui, sans-serif; background: radial-gradient(640px 420px at 88% 8%, rgba(9,109,217,0.5), transparent 62%), radial-gradient(520px 380px at 0% 110%, rgba(95,179,230,0.2), transparent 62%), linear-gradient(135deg, #0a0d11 0%, #0a2e49 52%, #0d3a5c 100%); box-shadow: 0 50px 90px -50px rgba(10,46,73,0.85); } .ds-cta::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%); pointer-events: none; } .ds-cta > * { position: relative; } .ds-cta-pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #dbe5ef; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; } .ds-cta-pill i { width: 7px; height: 7px; border-radius: 50%; background: #5fb3e6; } .ds-cta h2 { margin: 24px 0 0; max-width: 600px; color: #fff; font-size: clamp(32px, 4vw, 52px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; } .ds-cta-accent { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #5fb3e6; font-size: 1.1em; line-height: 1; } .ds-cta p { margin: 18px 0 0; max-width: 32em; font-size: 16.5px; line-height: 1.7; } .ds-cta-btn { display: inline-flex; align-items: center; height: 48px; margin-top: 34px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a0d11; font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color .3s cubic-bezier(0.16,1,0.3,1), transform .3s cubic-bezier(0.16,1,0.3,1); } .ds-cta-btn:hover { background: #cee2f7; transform: translateY(-1px); } .ds-cta-btn:focus-visible { outline: 2px solid #5fb3e6; outline-offset: 3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Blueprint Desk",
-    "overview": "uExel's page reads like a confident engineering firm's own materials: a near-black control-room base, one signal-blue accent doing all the pointing, and condensed technical numerals stamped on everything from stat counters to case-study indices. The signature move is literal — cards for expertise areas and service categories sit tilted at odd angles (-8 deg/+8 deg), as if scattered spec sheets on a drafting table rather than snapped into a rigid grid. A canvas-particle animation dissolves and reforms the hero's closing word, the one moment of overt spectacle in an otherwise disciplined, restrained system. The system rejects decorative color and heavy shadow: outside the signal-blue accent and its navy-gradient companions, everything is near-black, white, or muted gray, and most surfaces sit flat with soft diffuse elevation reserved for a handful of interactive surfaces.",
+    "northStar": "The Open Delivery Floor",
+    "overview": "uExel presents as a calm, well-lit engineering partner that shows its work. The ground is white and pale cloud blue, sections are separated by single hairlines rather than color blocks, and everything reads at an even, unhurried density. Depth comes from soft navy-tinted shadows that appear on hover, plus a few pale frost radial glows behind the surfaces that matter. The one loud surface is the navy showcase (the Healthcare IT practice panel and the closing call-to-action card). It is lit from a corner with signal blue and carries a faint blueprint grid.\n\nType does the brand work. Headings are set in Poppins 600, in sentence case, with tight tracking. Each heading has exactly one word (or, in a pull quote, one short phrase) set in Instrument Serif italic in signal blue, and that one word carries the voice. The rest stays plain. Motion is quiet and uses one long ease-out curve. Content rises out of a slight blur into place, icons nudge toward their destination, and the hero's delivery console advances its pipeline row by row.\n\nThis world replaces an earlier dark, all-caps \"Blueprint Desk\" system. Its structure and visual grammar follow the user-pinned reference (mask-ai.co), and it keeps uExel's own blue and navy palette.",
     "keyCharacteristics": [
-      "Near-black + navy base, one signal-blue accent, no other hues",
-      "Abel (condensed uppercase display) for numerals and headings, Inter for body copy",
-      "Tilted \"fanned\" cards as the recurring signature motif",
-      "Pill-shaped CTAs contrast deliberately with sharp-cornered data tags",
-      "Flat by default; shadow appears only on a small set of elevated interactive surfaces"
+      "White / cloud ground, hairline 1px borders, sections divided by a top hairline.",
+      "Poppins 600 sentence-case headings with a single Instrument Serif italic accent in signal blue.",
+      "Near-black pill buttons that turn cobalt on hover.",
+      "Hairline cards at 16px radius that lift on hover with a navy-tinted shadow.",
+      "One navy showcase surface per context, with a corner glow and a blueprint grid.",
+      "Small uppercase tracked labels above section headings (user-pinned reference grammar)."
     ],
     "rules": [
-      { "name": "The One Accent Rule", "body": "Signal Blue is the only hue in the system besides navy and near-black/white. Reach for Signal Blue or a tint of it before introducing anything else.", "section": "colors" },
-      { "name": "The Text-on-Fill Rule", "body": "Any white text sitting directly on a blue fill uses the darker Signal Blue (Button) variant (#0972b8), never plain Signal Blue (#0b7ec9).", "section": "colors" },
-      { "name": "The All-Caps Numerals Rule", "body": "Every numeral meant to carry visual weight sits in Abel and is treated as a graphic element, never rendered in Inter.", "section": "typography" },
-      { "name": "The Flat-First Rule", "body": "Default every new surface to no shadow. Add a named shadow only when the element genuinely floats above other content.", "section": "elevation" },
-      { "name": "The Pill-or-Sharp Rule", "body": "A rounded element is either fully pill-shaped (actions) or sits at the established 10-14px card/field scale (containers). Data chips are the one deliberate 0px exception.", "section": "shapes" }
+      { "name": "The One Voice Rule", "body": "Signal blue is the only saturated color on a light surface. It marks a word, a label, a link or a state, and never fills a large area. Buttons are ink, not blue.", "section": "colors" },
+      { "name": "The Navy Showcase Rule", "body": "A navy gradient surface appears at most once per visual group (one practice panel in its pair, one closing CTA). It always carries a signal-blue corner glow, and on it the accent shifts to sky tint.", "section": "colors" },
+      { "name": "The Single Accent Rule", "body": "Each heading gets exactly one serif-italic accent: a word, or one short phrase in a pull quote. Never two in a heading, never in body copy, never in buttons.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Headings, buttons, nav and titles are sentence case. Uppercase is reserved for the 11-11.5px tracked label tier.", "section": "typography" },
+      { "name": "The Lift-On-Hover Rule", "body": "A light card is flat at rest. On hover its border shifts to hairline-hover, it takes the Lift shadow, and it rises 2-3px. No card carries a resting shadow except the console and the navy showcases.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep Signal Blue as the only accent hue; reach for a tint/shade of it before introducing a new color.",
-      "Do use the darker Signal Blue (Button) variant, not plain Signal Blue, anywhere white text sits directly on a blue fill.",
-      "Do keep the tilted-card motif (±8°, alternating direction) for any new browsable-options card grouping.",
-      "Do default new surfaces to no shadow; add a named shadow only for genuinely floating/elevated elements.",
-      "Do use Abel for numerals and headings, Inter for everything read as a sentence."
+      "Do set every section heading in Poppins 600, sentence case, with exactly one Instrument Serif italic accent in signal blue (sky tint on navy).",
+      "Do separate sections with a single 1px hairline and 104px of padding. Alternate white and cloud grounds.",
+      "Do keep cards flat with a 1px hairline at 16px radius, and let hover add the navy-tinted Lift shadow, a hairline-hover border and a 2-3px rise.",
+      "Do make every control a full pill. The primary action is the ink pill that turns cobalt on hover.",
+      "Do tint every shadow navy with a large negative spread.",
+      "Do run all motion on the one ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`) and disable it under reduced motion."
     ],
     "donts": [
-      "Don't introduce a second accent hue without a deliberate decision — the system currently has none, on purpose.",
-      "Don't use a mid-range border-radius (6-8px) on any container; commit to either a full pill or the established 10-14px scale.",
-      "Don't apply the tilted-card treatment to content that isn't a browsable grouping of options.",
-      "Don't treat --radius: 22px as a real, load-bearing token — it's currently unused; resolve or remove it rather than building on it."
+      "Don't fill buttons, cards or section grounds with signal blue. It is a voice color for words, labels, links and states.",
+      "Don't set headings, buttons or nav in uppercase. Uppercase belongs only to the 11-11.5px tracked label tier.",
+      "Don't use more than one serif accent in a heading, or use the serif for body text.",
+      "Don't give light cards a resting shadow, a heavy border or a hard offset shadow.",
+      "Don't stack navy showcase surfaces. One per group, always lit from a corner.",
+      "Don't add more than one eyebrow per section head, and don't put kickers on cards that aren't categorized content (case studies, insights)."
     ]
   }
 }
