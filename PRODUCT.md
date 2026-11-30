@@ -8,57 +8,98 @@ web
 
 ## Stack
 
-Existing codebase: a single self-contained static HTML file (`index.html`) with inline `<style>` and `<script>`, no framework, no build step, no backend. Fonts load from Google Fonts and tech-stack icons from the devicon CDN; everything else is local (`uexel-logo.png`, `logos/`).
+The reference build is a static page: `index.html` plus `assets/css/uexel-home.css`, `assets/js/uexel-home.js` and `assets/img/`. There's no framework and no build step. Fonts come from Google Fonts; everything else is local, including the tech logos (devicon 2.16.0 SVGs).
+
+The production target is **WordPress + Astra Free + Elementor Free**. `elementor/` holds the build guide, paste-ready HTML-widget snippets and a small `uexel-home` plugin. `tools/extract-snippets.mjs` regenerates both from `index.html`. GitHub Pages deploys the repo root as a preview.
 
 ## Users
 
-Prospective B2B clients evaluating uExel as a software development partner. Healthcare IT is the primary specialty and focus; startups and enterprises across other domains (software development, AI & automation) are also served, but healthcare is the lead vertical.
+Prospective B2B clients (startups, enterprises, public sector) evaluating uExel as a software engineering partner. Healthcare organisations are the lead vertical.
 
 ## Product Purpose
 
-uExel is a software consulting and product engineering partner. It builds web, mobile, and AI-powered products for clients, with particular depth in healthcare software (compliant infrastructure, lab information systems, EHR integrations) alongside general software development and AI/automation work for startups and enterprises.
+uExel (founded 2011, Islamabad and Gilgit-Baltistan) is a software development and IT consulting company. It builds custom software, enterprise platforms (ERP, Odoo), web, mobile and desktop applications, and healthcare systems, and integrates AI where it has a genuine job to do.
 
 ## Positioning
 
-Ships fast without sacrificing reliability ("ships fast without breaking things"), paired with healthcare-specific regulatory/compliance depth (HIPAA compliance, EHR integrations, lab information systems) that a generalist dev shop would not credibly claim.
+An experienced software engineering company that integrates AI into the software, workflows and data clients already rely on. It is **not** an AI-only agency: engineering stays central, and AI extends it. Healthcare IT, including uExel's own LIS360 and HOMS360 products, is the lead specialty.
 
 ## Operating Context
 
-A marketing landing page. A prospective client arrives (search, referral, or direct) and lands on the hero: the rotating headline, the three-point value strip, and the illustrative delivery console. They pass the partner logos, then "About uExel" / "Why choose uExel", "Case studies", "What we build" (services), "Our expertise" (Healthcare IT and Applied AI), "We work with" (Startups / Enterprises / Governments & NGOs tabs), the "What we believe" quote, "Our process", "The journey" (stats, history and credentials), "Engineering stack", and "Featured insights". From there they book a call through the "Book a Call" buttons (header, hero, services, footer) or the closing contact card.
+A single marketing homepage (no other pages are in scope). The section flow is:
 
-## Capabilities and Constraints
+1. Header (mega menu)
+2. Hero
+3. Clients & partners strip with a logo carousel
+4. Intro, "Engineering first" (dark)
+5. Selected work: LIS360 featured; HOMS360, HMS360 and Odoo in a staggered gallery
+6. Services (dark): six question-led cards, a discovery banner and engagement models
+7. AI across capabilities: established service vs AI extension
+8. Industries (black): spotlight panel with a list of six industries, then industry solutions
+9. Process: seven-step stepper on a scroll-linked line, then three phase cards
+10. Why uExel: stats, reasons, affiliations, offices
+11. Testimonial (dark)
+12. Technology
+13. Insights
+14. Final CTA with tabs (start a project / contact details) and a floating CTA bar
+15. Footer
 
-**This is a prototype, not a live functional website** (explicitly confirmed by the user). Concretely:
-- There is no contact form. The closing contact card's buttons are `mailto:info@uexel.com` links, and the other "Book a Call" buttons scroll to that card.
-- Header and mobile nav links point to real sections on the page. These links are still placeholders (`#`): "View All Projects", "Read the case study", the case-study card links, insight "Read more", footer FAQ / Careers / Privacy Policy, and all social links.
-- The hero's "Delivery console" card is synthetic demonstration content (example pipeline rows, "Weekly demo shipped" toast), labeled "Illustrative workflow" on the card.
-
-Future design work on this page should default to **UI/visual enhancement** (layout, typography, color, spacing, contrast, motion, composition) rather than treating the above as bugs to fix, unless the user explicitly asks for functional/content work.
+The primary action is **Discuss your project**, which currently opens `mailto:info@uexel.com`.
 
 ## Brand Commitments
 
-- Name: "uExel". The logo (`uexel-logo.png`) sets a white serif "u" in a blue square followed by "Exel" in black, with the tagline "Executing ideas …" in blue.
-- Visual reference: layout and visual grammar follow mask-ai.co (user decision, 2026-11-26), rendered in uExel's own palette. DESIGN.md holds the full system.
-- Type pairing: "Poppins" (600, sentence case) for headings and body, plus "Instrument Serif" italic for a single accent word per heading.
-- Palette: white and cloud (`#f5f8fc`) ground, near-black ink (`#0a0d11`), signal-blue accent (`#096dd9`, with `#1d4ed8` / `#1e40af` for button hover and press), navy (`#0d3a5c`, `#0a2e49`) reserved for the showcase surfaces (Healthcare IT panel, contact card), and the frost/sky tints (`#cee2f7`, `#dae9f9`).
-- Rotating hero word: "We engineer ideas into impact. / growth. / value. / reality.", with the cycling word set in blue Instrument Serif italic (no particle canvas).
+- **Name:** "uExel" in running copy. The logo is a white serif "u" in a blue square, then "Exel" in black, with the tagline "Executing ideas".
+- **Type:** Poppins 600 sentence-case headings with exactly one Instrument Serif italic accent word in signal blue (`#096dd9`).
+- **Palette:** white/cloud/mist ground, ink `#0a0d11`, navy `#0a2e49`/`#0d3a5c` showcase surfaces, dark bands `#070d16` (intro, services, testimonials) and one black band `#050608` (industries). DESIGN.md has the full system.
+- **Visual references** for section grammar (user plan, 2026-11-27): Thoughtworks, Master of Code, HatchWorks, MASK AI, WebPhase, Globant and Accenture, two per section; ARCHITECTURE.md lists which section follows which. Layouts and motion are rebuilt in uExel's own type, colours, copy and assets; nothing is copied from those sites.
 
-## Evidence on Hand
+## Evidence on Hand (verified 2026-11-27 against uexel.com)
 
-**No real proof content exists yet. The items below are placeholder or unverified content and must not be treated as verified facts, or used as a basis for inventing similar "real-sounding" claims:**
-- Company stats ("14+ years", "120+ IT professionals", "93% recurring customers", "1100+ successful projects"). These are explicitly confirmed placeholders, now shown in "The journey".
-- Case studies ("Healthcare Platform Modernization", "Clinical & Compliance Document Manager", "VR Training for Meta Quest"): unverified. Their visuals are drawn illustrations, the featured one labeled "Illustrative screen", and their detail links are placeholders.
-- No testimonials are currently on the page.
-- Footer contact details: only `info@uexel.com` and "Headquarters, Islamabad, Pakistan". No phone number or street address is shown.
+**Used, because it is consistent across the homepage and About page:**
+- Founded 2011, 14+ years
+- 120+ IT professionals
+- 1,100+ delivered projects
+- 50+ domains (About only, not contradicted)
+
+**uExel's own work:**
+- LIS360 lab information system
+- HOMS360 hospital management system
+- HMS360 hotel management system
+- Official Odoo partner in Pakistan
+- SDA Technology Hub (education and social impact)
+
+**Contact details:**
+- info@uexel.com and +92 319 4933426
+- Office #02, 2nd Floor, Building 140, I&T Center G-9/1, Islamabad
+- SDA Technology Hub, Princeabad, Danyore, Gilgit
+- Social: Facebook, Instagram, YouTube, LinkedIn (company page 1829609), X
+
+**Not used (user decision 2026-11-27):**
+- The case studies listed on uexel.com's ERP and Healthcare pages. Their titles match Innowise's published case studies word for word.
+- Contradictory figures: 93% vs 100% recurring customers; 600+/800+/1,600+ developers; customer and country counts; 5,000+ clients; 6,000+ projects.
+
+**Needs client confirmation:**
+- The one testimonial (Dr. Udo Richter, Director, Uconnect). It's published on uexel.com, but the same quote appears there under five company names.
+- Logo permissions.
+- Which ISO standard is held.
+
+**No blog exists yet.** The Insights cards link to guide content on existing uexel.com pages and use those pages' own headings.
+
+All interface visuals (hero, case studies) are illustrative and are labelled "Illustrative interface" or "Representative interface".
 
 ## Product Principles
 
-1. Healthcare IT is the differentiator and lead vertical; startups/enterprises across other domains are secondary but real audiences. Don't narrow the page to healthcare-only, but don't dilute it as the headline specialty either.
-2. Speed and reliability ("ships fast without breaking things") is the core value proposition across all verticals.
-3. Compliance/regulatory depth (HIPAA, EHR, lab systems) is the credibility anchor specifically for the healthcare-focused audience.
-4. This is a prototype: prioritize visual/UI craft and polish over backend completeness or content authenticity unless the user asks otherwise.
-5. Never fabricate replacement stats, client names, testimonials, or new commitments (compliance badges, response-time promises) that read as more "real" than the current content. Flag the gap instead, and label any illustrative demonstration data as such.
+1. Engineering first; AI where it earns its place. Never present uExel as AI-only, and never put an AI claim on a service where it doesn't genuinely apply.
+2. Always separate **established services** (delivered today) from **AI extensions** (opportunities).
+3. Healthcare is the lead specialty, but the page serves every audience. Don't narrow it to healthcare only.
+4. Never fabricate stats, clients, testimonials, article titles, dates or project results. If a fact is missing, flag the gap; label anything illustrative.
+5. Everything must be buildable with Elementor Free and free plugins. Prefer native widgets; reserve HTML widgets for visuals and motion graphics.
 
 ## Accessibility & Inclusion
 
-No formal compliance target specified. Maintain general good practice (adequate contrast, semantic markup, keyboard-operable controls, reduced-motion support) as already applied, without treating WCAG AA as a hard, enforced constraint.
+Target WCAG 2.2 AA in practice:
+- body text contrast ≥ 7:1, accent text ≥ 4.6:1
+- keyboard-operable menu, drawer and tabs, with visible focus
+- semantic heading order and a skip link
+- full `prefers-reduced-motion` support
+- content stays visible without JS

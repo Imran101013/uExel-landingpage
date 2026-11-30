@@ -1,11 +1,12 @@
 ---
 name: uExel
-description: Calm, light engineering-partner world. White ground, ink sans headings with one blue serif-italic accent, hairline cards, near-black pills, navy showcase panels.
+description: Calm, light engineering-partner world with one dark AI band. White ground, ink sans headings with one blue serif-italic accent, hairline cards, near-black pills, navy showcase panels, purposeful motion.
 colors:
   ink: "#0a0d11"
   signal-blue: "#096dd9"
   deep-navy: "#0d3a5c"
   midnight-navy: "#0a2e49"
+  night: "#070d16"
   cobalt-hover: "#1d4ed8"
   cobalt-pressed: "#1e40af"
   sky-tint: "#5fb3e6"
@@ -88,7 +89,7 @@ spacing:
   grid-gap: "18px"
   card-pad: "26px"
   head-gap: "56px"
-  section: "104px"
+  section: "112px"
   container: "1200px"
 components:
   button-dark:
@@ -320,3 +321,69 @@ Step nodes sit on a horizontal rail that fills as the steps auto-advance. Past n
 - **Don't** give light cards a resting shadow, a heavy border or a hard offset shadow.
 - **Don't** stack navy showcase surfaces. One per group, always lit from a corner.
 - **Don't** add more than one eyebrow per section head, and don't put kickers on cards that aren't categorized content (case studies, insights).
+
+## Addendum · 2026-11-27 · AI-integrated homepage
+
+This redesign keeps every rule above and extends the system. The implementation is `assets/css/uexel-home.css`, where tokens are prefixed `--ux-`.
+
+### Amended rules
+- **Display / Headline sizes.** Display is now clamp(42px, 5.4vw, 76px). H2 is clamp(31px, 3.5vw, 46px). Section padding is 112px (96 / 84 / 72 at the breakpoints).
+- **The Navy Showcase Rule still means one navy surface per visual group.** On this page the groups are:
+  - Services: the *Enterprise solutions* panel
+  - Industries: the *Healthcare* lead card
+  - Final CTA: the card
+- **One dark band.** The AI section is the page's only full-bleed dark section (`night` #070d16, a blue glow drifting from the top-left, a 56px grid). On it, the accent shifts to sky tint, as on navy.
+- **The AI marker.** A spark icon plus 12.5px/500 signal blue text (`.ux-ai-line`). It goes only on services, industries or capabilities where AI genuinely applies. Never use it as decoration.
+- **Established vs extension.** Wherever AI is discussed, a solid sky dot marks an *established service* and a dashed sky ring marks an *AI extension*. Keep this distinction in all copy.
+
+### New signature components
+- **Hero stage** (replaces the delivery console and the rotating word). An illustrative interface built from four layered panels:
+  - a project overview window: Completed / Underway / In queue KPIs, a drawn deliveries chart with a dashed "planned" extension, and rows for the latest completed projects
+  - a Delivery assistant chat that types, then answers what's next in the queue
+  - a dark code panel for a project underway, with its Design → Build → Testing pipeline
+  - a delivery-health chip
+
+  Only "1,100+" completed is a verified figure; the underway and queued counts and the project names are placeholders to replace with current ones.
+
+  Dashed SVG wires carry travelling comets between them. The panels float (8s), follow the pointer at depth-scaled 9px, and pop in on load. The stage is always tagged "Illustrative interface".
+- **Featured case card** (after mask-ai.co). A 1.16fr / 1fr split. The left side is a frost gradient with a masked blueprint grid, a large product wordmark, a serif italic subline and a representative app window that bleeds off the edge, plus floating toast and sync chips. The right side has the kicker, title, description, a rule, *The challenge* / *What we built* mini-labels, tags and a link. The visual is tagged "Representative interface".
+- **Case cards.** A 16:10 visual with a distinct composition per card: a sidebar app, a booking gantt, a module network. On hover the card lifts 4px, the visual scales 1.04 and the corner arrow turns blue.
+- **Service panels.** A 12-column bento with 7/5 and 6/6 spans. The head shows a number, title and line; the rows are icon tiles. On hover a 2px blue→sky top bar sweeps in and the row icon tilts −6°.
+- **AI network.** Eight capability nodes on a ring around a pulsing "AI layer" core, with ripple rings and a slowly spinning inner orbit. The spokes draw in and the nodes light up in sequence. The active spoke carries a flowing pulse, and a glass detail panel shows the established service and the AI extension. Below 760px the network becomes a 2-column chip grid.
+- **Industry bento.** A 4-column grid: Healthcare (2×2 navy, with an ECG sweep and floating product chips), four small cards with line-art motifs that animate on hover, a wide retail card with a conveyor loop, and a dashed "50+ domains" CTA card.
+- **Process rail.** Seven nodes on a rail whose fill is linked to scroll position. Nodes turn blue as the fill reaches them, and the current one pings. Step 04 carries a sky spark badge. The rail is vertical below 1024px.
+- **Stats band.** Four cells in one bordered box with count-up numbers. The unit is a serif accent. A soft blue scan line crosses the top edge every 7s.
+- **CTA card.** A navy showcase with a drifting glow, a grid masked from the right, network paths carrying comets, and a giant outline serif "u". The *What happens next* glass list holds uExel's real four-step contact flow.
+
+### Motion language
+One ease, `cubic-bezier(.16,1,.3,1)`. Entrances rise 22px out of a 6px blur. Staggers step by 85ms. Loops run 3–40s and pause off-screen. Below 760px there's no blur and no floating. Under reduced motion everything is static and fully visible.
+
+## Addendum 2026-11-27 (2) · Reference-led redesign of sections 03–14
+
+Sections 03–14 were rebuilt to follow the user's section plan, two reference sites per section (Thoughtworks, Master of Code, HatchWorks, MASK AI, WebPhase, Globant, Accenture). ARCHITECTURE.md maps each section to its references. The header, hero and footer are unchanged. Type, palette, copy and assets stay uExel's; nothing is copied from the reference sites. This supersedes the "one dark band", AI network, industry bento, process rail, stats band and CTA card notes above.
+
+### Tokens added
+- `mist` #eef2f6: Thoughtworks-style grey for text panels, result cards, carousel buttons and Globant-style panels.
+- `night-2` #0e1724 and `night-3` #142132: card and card-hover surfaces on dark bands.
+- `black` #050608: the industries band (Accenture).
+
+### Rhythm
+Light and dark now alternate: hero (light) · trust (white) · intro (night) · work (cloud) · services (night) · AI (white) · industries (black) · process (cloud) · why (white) · testimonials (night) · technology and insights (white) · CTA (dark card on white). On dark bands the serif accent and AI markers shift to sky.
+
+### Patterns
+- **Section head with icon** (HatchWorks): sky icon, large white title, small aside on the right, and a sky-to-transparent rule that draws in from the left.
+- **Cursor spotlight** (`.ux-spot`): a 340px radial glow follows the pointer on hover. On dark cards there is also a 1px gradient border that fades in, plus a 5px lift.
+- **Text link** (Thoughtworks): ink text with a blue chevron that nudges 4px on hover.
+- **Square carousel controls** (Thoughtworks): 44px mist squares for pause, previous and next; the track steps one item at a time on a 1s ease-in-out.
+- **Arrow panel** (Globant): a mist (or #101317 on black) rounded panel of arrow-led items; the arrow nudges and turns blue on hover.
+- **Hand-drawn ring** (WebPhase): a 2.2px signal-blue loop draws around one serif accent word (Work and Why headings only).
+- **Slashed wordmark** (Thoughtworks): "Software / AI" and "Workflows / AI" in white with a skewed sky bar, on a circuit-pulse blue panel and a navy panel with floating orbs.
+- **Spotlight** (Accenture): a large illustrative panel with a top-down curtain reveal (1.05s, cubic-bezier(.85,0,0,1)) and a list of industries on the right.
+- **Stepper** (MASK AI): seven round nodes on a line that fills with scroll.
+- **Result cards** (Thoughtworks): mist cards with a 6px signal-blue base bar that turn midnight on hover.
+- **Laurels** (WebPhase): affiliation names framed by navy laurel branches that unfurl on reveal.
+- **CTA card** (HatchWorks + WebPhase): #0b121c card with two drifting auroras, a pill tab switch with a sky glider, an orb button, pill-labelled contact columns and an oversized gradient "uExel" wordmark whose letters rise in.
+- **Floating bar** (WebPhase): a dark glass pill fixed at the bottom centre, shown after the hero and dismissible.
+
+### Motion language additions
+HatchWorks hover timing uses cubic-bezier(.22,1,.36,1) at 0.4–0.55s; Thoughtworks colour changes use 0.6s ease-in-out; Accenture reveals use cubic-bezier(.85,0,0,1). Entrances still use the shared ease and stagger.

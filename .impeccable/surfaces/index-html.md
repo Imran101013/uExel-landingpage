@@ -23,3 +23,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 Signature interaction: the console's pipeline advances row by row (running, then progress, then checked, then toast), and the process timeline auto-advances with a filling rail.
 
 User decision (2026-11-26, after the finish review): keep mask-ai-style eyebrow labels above section headings, the hero eyebrow chip, strip captions, and the category kickers above card titles. The user explicitly approved this over the craft floor's eyebrow ban, because these labels are part of the pinned reference's grammar. Do not flag or remove them in later reviews.
+
+## Update 2026-11-27 — AI-integrated redesign
+
+The page was rebuilt to the 15-section brief: AI-integrated software engineering positioning, implementable with WordPress + Astra Free + Elementor Free. It keeps this surface's palette, type pairing and mask-ai grammar. The rotating hero word and delivery console are replaced by the illustrative hero stage. Content is restricted to facts verified on uexel.com; see PRODUCT.md "Evidence on Hand". The build kit is in `elementor/`.
+- 2026-11-27 (2): sections 03–14 rebuilt after the reference-site section plan; see DESIGN.md addendum (2) and ARCHITECTURE.md.
