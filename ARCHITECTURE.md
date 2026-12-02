@@ -26,26 +26,28 @@ The header, hero and footer are uExel's own. Sections 03–14 follow the layout 
 
 | Section | References | Signature elements |
 |---|---|---|
-| 03 Trust strip | Master of Code, Thoughtworks | "Trusted by" fact row; stepping logo carousel with square pause/prev/next |
-| 04 Intro | HatchWorks, Thoughtworks | dark band, pulsing-dot eyebrow, two-tone headline, particle infinity, numbered belief columns |
-| 05 Work | MASK AI, WebPhase | split featured case; hand-drawn ring; staggered gallery with blob and rotating badge |
+| 03 Trust strip | Master of Code, Thoughtworks | "Clients & partners" title; stepping logo carousel with square pause/prev/next |
+| 04 Intro | HatchWorks, Thoughtworks | dark band, eyebrow, two-tone headline, challenges-to-dependable-software figure (dashed AI extension on top; does not repeat the columns), numbered belief columns |
+| 05 Work | MASK AI, WebPhase | split featured case; staggered gallery with blob and rotating badge |
 | 06 Services | HatchWorks, Master of Code | dark bento cards with spotlight and gradient border; question-led cards; banner; engagement cards |
-| 07 AI | Globant, Thoughtworks | gradient wordmark and glow; 50/50 slashed-wordmark rows; grey arrow panel; "three ways" columns |
+| 07 AI | Globant, Thoughtworks | glow; two-column pair (software we build / workflows you run); grey arrow panel; "three ways" columns |
 | 08 Industries | Accenture, Globant | black band; spotlight panel with curtain reveal and "Explore" list; dark arrow panel |
-| 09 Process | MASK AI, HatchWorks | numbered stepper on a line; phase cards with icon checklist; two-tone closing line with orb button |
-| 10 Why | Thoughtworks, WebPhase | centred head; result cards with base bar; uppercase list, laurels, photo |
-| 11 Testimonials | Master of Code, HatchWorks | feature card + highlighted quote card per slide |
+| 09 Process | MASK AI, HatchWorks | numbered stepper on a line; phase cards with icon checklist; closing line with the ink "Discuss your project" button |
+| 10 Why | Thoughtworks, WebPhase | centred head; result cards with base bar; list, registrations, photo |
 | 12 Technology | Thoughtworks, Globant | centred head; logo carousel; grey panel of groups |
 | 13 Insights | Thoughtworks, Master of Code | wide image-and-text cards, next card peeking, counter |
-| 14 CTA | HatchWorks, WebPhase | dark card, aurora, tab glider; pill-labelled contact columns; oversized wordmark; floating bar |
+| 14 CTA | HatchWorks, WebPhase | dark card, aurora; button with email and phone in plain text; next steps; office columns; floating bar |
+
+Retired on 2026-12-02 (unslop treatment, see `.unslop-anything/visits/`): the testimonial section (unconfirmed quote), the hero delivery dashboard (placeholder counts), then the LIS360 sample trace and a project board (replaced by three evergreen stage screens), the intro particle infinity (a simple layer stack instead), the trust-strip fact row, hand-drawn rings, slashed "Software / AI" wordmark panels, laurels, CTA tabs and the oversized CTA wordmark, the AI breadcrumb, the pulsing-dot eyebrows and the blue orb buttons.
 
 ## Motion system
 
 - **Gate.** An inline head script adds `ux-js`, and adds `ux-motion` unless the visitor prefers reduced motion. Hidden "before" states exist only under `.ux-motion`. If the main script hasn't set `window.uxReady` within 2.5 s, `ux-motion` is removed, so content can never stay hidden.
-- **Reveals.** `.ux-reveal` (plus the `--right` / `--scale` variants) fade and rise on the shared ease `cubic-bezier(.16,1,.3,1)`. `.ux-stagger` parents index their reveal children as `--i` (85 ms steps). After revealing, the script removes the reveal classes, so hover transitions on the same element are neither delayed nor overridden. `.is-seen` persists and keys inner entrance animations: hand-drawn rings, section rules, wordmark slashes, laurels, case-visual bars, the CTA wordmark letters.
-- **Loops.** Floats, comets, circuit pulses, orbs, blobs, the rotating badge, auroras and glows live inside `.ux-loop` containers. An IntersectionObserver adds `.is-paused` while they're off-screen.
+- **Reveals.** `.ux-reveal` (plus the `--right` / `--scale` variants) fade and rise on the shared ease `cubic-bezier(.16,1,.3,1)`. `.ux-stagger` parents index their reveal children as `--i` (85 ms steps). After revealing, the script removes the reveal classes, so hover transitions on the same element are neither delayed nor overridden. `.is-seen` persists and keys inner entrance animations: section rules and case-visual bars.
+- **Loops.** Floats, blobs, the rotating badge, auroras and glows live inside `.ux-loop` containers. An IntersectionObserver adds `.is-paused` while they're off-screen.
 - **Scroll-linked.** The process stepper's `--p` (0→1) is computed in a rAF-throttled scroll listener, attached only while the stepper is in view.
-- **Reduced motion.** Durations collapse, loops stop, comets and pulses are hidden, carousels start paused, the particle canvas draws one still frame and the stepper is fully lit.
+- **Hero stages.** Three windows (prototype, code, HOMS360) pop in on load. After that, loops run only while the hero is on screen (`.ux-loop`): the design cursor, the marching prototype links, the caret and the deploy bar. The chart bars rise once. No JS beyond the shared parallax. Below 520px of width (container query on `.ux-hero__visual`) the stage gets taller and the windows stack with less overlap.
+- **Reduced motion.** Durations collapse, loops stop, pulses are hidden, carousels start paused, and the stepper, and the intro figure is fully shown.
 
 ## JS features (`uexel-home.js`)
 
@@ -55,19 +57,18 @@ The header, hero and footer are uExel's own. Sections 03–14 follow the layout 
 4. Count-up (`.ux-count`; keeps the final text exact)
 5. Header:
    - scrolled state
-   - hover/click dropdowns that avoid the hover-then-click toggle bug
+   - hover/click dropdowns that avoid the hover-then-click toggle bug, and close when an item (an in-page section link) is chosen
    - Esc and focus-out handling
    - mobile drawer with scroll lock
 6. Hero pointer parallax (fine pointer only)
-7. Stepping carousels (`[data-carousel]`): cloned set for a seamless loop, 1 s ease, pause/prev/next, arrow keys, counter, pause on hover/focus/off-screen
-8. Intro particle infinity (canvas, DPR-aware, paused off-screen)
-9. Cursor spotlight on `.ux-spot` cards (`--mx` / `--my`)
-10. Industries spotlight (`[data-spotlight]`): hover/focus swaps the panel with a curtain reveal
-11. Process stepper (scroll-linked line, active and current steps)
-12. Testimonial slider (controls and autoplay only when there are 2+ slides)
-13. CTA tabs: ARIA tabs with a sliding glider and animated panel height
-14. Floating "right fit" bar: shows after the hero, hides near the contact section and footer, dismissed per session (`sessionStorage`, wrapped in try/catch)
-15. Footer year
+7. Carousels (`[data-carousel]`), each with a cloned set for a seamless loop:
+   - `[data-marquee]` (client logos, technologies): continuous right-to-left CSS loop (`--dur` = items × seconds), stops on hover/focus, paused off-screen by `.ux-loop`; static and scrollable under reduced motion
+   - otherwise (insights): steps 1 s ease with pause/prev/next, arrow keys and a counter; pauses on hover/focus/off-screen
+8. Cursor spotlight on `.ux-spot` cards (`--mx` / `--my`)
+9. Industries spotlight (`[data-spotlight]`): hover, click or focus on a row button swaps the panel with a curtain reveal; `aria-pressed` follows the active row
+10. Process stepper (scroll-linked line, active and current steps)
+11. Floating "right fit" bar: shows after the hero, hides near the contact section and footer, dismissed per session (`sessionStorage`, wrapped in try/catch)
+12. Footer year
 
 ## Responsive
 
@@ -81,3 +82,5 @@ Headless Chromium (Playwright) was used to check:
 - functional checks: logo and insights carousels (next, previous wrap, pause), particle canvas painting, industries spotlight, stepper progress, exact count-up results, CTA tabs (click, arrow keys, glider), floating bar (show, hide at contact, dismiss), header menu and Esc
 - reduced motion: no hidden content, carousels paused, stepper fully lit
 - JavaScript disabled: content visible, both CTA panels shown, carousels scrollable, floating bar hidden
+
+Re-checked after the 2026-12-02 treatment: no overflow and no console errors at 375 / 768 / 1280 / 1920 and 200% zoom; focus visible on all tab stops; no solid-background contrast failures; reduced motion shows the hero trace fully lit; with JavaScript off the contact card, email and phone are visible and the floating bar stays hidden.

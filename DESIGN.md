@@ -374,7 +374,7 @@ Light and dark now alternate: hero (light) · trust (white) · intro (night) · 
 - **Section head with icon** (HatchWorks): sky icon, large white title, small aside on the right, and a sky-to-transparent rule that draws in from the left.
 - **Cursor spotlight** (`.ux-spot`): a 340px radial glow follows the pointer on hover. On dark cards there is also a 1px gradient border that fades in, plus a 5px lift.
 - **Text link** (Thoughtworks): ink text with a blue chevron that nudges 4px on hover.
-- **Square carousel controls** (Thoughtworks): 44px mist squares for pause, previous and next; the track steps one item at a time on a 1s ease-in-out.
+- **Square carousel controls** (Thoughtworks): 44px mist squares for pause, previous and next; the track steps one item at a time on a 1s ease-in-out. Since 2026-12-02 only the Insights carousel works this way. The client-logo and technology strips run as continuous right-to-left loops with faded edges and no buttons, and stop on hover (user decision).
 - **Arrow panel** (Globant): a mist (or #101317 on black) rounded panel of arrow-led items; the arrow nudges and turns blue on hover.
 - **Hand-drawn ring** (WebPhase): a 2.2px signal-blue loop draws around one serif accent word (Work and Why headings only).
 - **Slashed wordmark** (Thoughtworks): "Software / AI" and "Workflows / AI" in white with a skewed sky bar, on a circuit-pulse blue panel and a navy panel with floating orbs.
@@ -387,3 +387,28 @@ Light and dark now alternate: hero (light) · trust (white) · intro (night) · 
 
 ### Motion language additions
 HatchWorks hover timing uses cubic-bezier(.22,1,.36,1) at 0.4–0.55s; Thoughtworks colour changes use 0.6s ease-in-out; Accenture reveals use cubic-bezier(.85,0,0,1). Entrances still use the shared ease and stagger.
+
+## Addendum 2026-12-02 (3) · Unslop treatment
+
+A review found the page hard to tell apart from other agency sites, and found three truth problems: placeholder counts in the hero, an unconfirmed testimonial, and an unspecified ISO claim. The user approved this direction and these removals. The palette, type, the one serif accent per heading and the section eyebrows are unchanged. This addendum supersedes the notes above where they conflict.
+
+### Direction
+- **Product.** uExel builds custom software, ERP/Odoo and healthcare systems (LIS360, HOMS360) for organisations that want one engineering partner for years, and adds AI where it does a job.
+- **Use.** A CTO, hospital IT lead or operations head at a desk, comparing three or four vendors in tabs, often sent the link by a colleague. They skim for proof and a way to get in touch.
+- **Character.** Exact, candid, unhurried.
+- **Bright spot.** The work (LIS360, HOMS360, HMS360, Odoo) and the four-step "What happens next". Colour and motion go there; the rest stays quiet.
+- **Signature.** One blue Instrument Serif word per heading. It is the only flourish.
+
+### Changed
+- **Hero.** The H1 is "Custom software, ERP and healthcare systems, *engineered* to last." It is set at clamp(38px, 3.9vw, 50px) so it fits in three lines at 1280. The eyebrow is a plain `ux-eyebrow`; the pill chip and its pulsing dot are retired. The visual is three realistic screens, one per stage of uExel's work: **up next**, a patient app prototype in design (phone wireframes, a comment, a collaborator cursor); **in progress**, lab-results code in an editor with tests passing and a deploy running; **delivered**, the HOMS360 outpatient dashboard, live. Each window carries its state chip (Up next, In progress, Delivered). It names no client, date or project count, so it never needs updating (user request, 2026-12-02). The screens are illustrative and their data is sample data. Motion is quiet and CSS-only: the cursor drifts between the wireframes, the prototype links march, the caret blinks, the deploy bar refills and the chart bars rise once. The delivery dashboard, the LIS360 sample trace and the project board that came before it are retired, as are the AI chat, the comet wires and the "Live" badge.
+- **Primary action.** Every contact button uses the label "Discuss your project": the ink pill on light grounds and the white pill on the dark CTA card. The signal-blue orb button is retired, in line with the rule against blue-filled buttons. The CTA card shows the email and phone in plain text under the button, and the offices are always visible, with no tab switch.
+- **Intro visual.** A simple picture of the paragraph next to it. Four muted, tilted chips (paper registers, spreadsheets, disconnected systems, manual follow-ups) are captioned "Complex challenges". A sky bracket and arrow gather them into one solid navy card, "Dependable software", with three checks: tested before every release, secure by design, supported after launch. A dashed sky "AI extension" tag (Decisions · Speed · Experience) sits on the card's top edge, in the same dashed language as the AI section. On reveal the chips settle, then the card rises and the AI tag lands last. Afterwards only the chips drift: the challenges move, the software stays still. On phones the chips form a 2×2 grid above a down arrow.
+  - History (2026-12-02): the particle infinity, then a dense system blueprint (rejected as too much), then a four-layer stack. The stack was rejected because it repeated the four column headings directly below it. Keep this visual simple, and don't repeat headings that appear nearby.
+- **Retired flourishes.** Hand-drawn rings, the slashed "Software / AI" and "Workflows / AI" wordmark panels, laurels, the oversized CTA wordmark, the AI breadcrumb and the pulsing-dot eyebrows.
+- **Case.** Uppercase is limited to section eyebrows, case-study kickers and mini-labels. Tabs, links, lists, phase labels, the services banner and interface tags are sentence case.
+- **Truth.** The testimonial section, the ISO laurel and the SDA Technology Hub logo in "Clients & partners" are removed until confirmed. The trust strip no longer repeats the hero's numbers. The Why heading no longer states a year count that goes out of date.
+
+### Kept as brand decisions
+- Section eyebrows in tracked capitals and the one serif accent per heading.
+- Navy-tinted lift shadows and small hover rises on cards and buttons.
+- The established-service dot and AI-extension ring, which differ in shape as well as colour.

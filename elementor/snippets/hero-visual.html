@@ -1,108 +1,118 @@
 <!-- uExel homepage · snippet "hero-visual"
      Paste into an Elementor Free HTML widget. Generated from index.html by tools/extract-snippets.mjs — do not edit here.
 -->
-<!-- Project delivery summary: completed (main window rows), underway (code + pipeline panel, monitor chip)
-     and queued (assistant panel). "1,100+" is verified; the underway (18) and queued (7) counts and the
-     project names are illustrative placeholders — replace them with current figures before launch. -->
-<div class="ux-hero__visual">
-  <div class="ux-stage ux-loop" id="heroStage" role="img" aria-label="Illustrative interface: a project delivery board summarising recently completed, underway and queued projects, with a delivery assistant, a live build pipeline and a delivery-health monitor.">
-    <svg class="ux-stage__wires" viewBox="0 0 600 540" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#096dd9" stop-opacity=".15"/><stop offset="1" stop-color="#096dd9" stop-opacity=".55"/></linearGradient>
-      </defs>
-      <path class="ux-wire" d="M500 76 C 500 110, 520 130, 512 172"/>
-      <path class="ux-wire" d="M470 372 C 470 420, 420 452, 352 452"/>
-      <path class="ux-wire" d="M420 110 C 446 110, 452 80, 474 62"/>
-      <path pathLength="1" class="ux-wire ux-wire--comet" d="M500 76 C 500 110, 520 130, 512 172"/>
-      <path pathLength="1" class="ux-wire ux-wire--comet ux-wire--c2" d="M470 372 C 470 420, 420 452, 352 452"/>
-      <path pathLength="1" class="ux-wire ux-wire--comet ux-wire--c3" d="M420 110 C 446 110, 452 80, 474 62"/>
-      <circle class="ux-wire-node" cx="512" cy="172" r="4"/>
-      <circle class="ux-wire-node" cx="470" cy="372" r="4"/>
-      <circle class="ux-wire-node" cx="420" cy="110" r="4"/>
-    </svg>
+    <!-- uExel's work at three stages, each shown as a realistic screen:
+         up next = a patient app prototype in design, in progress = lab-results code in build,
+         delivered = HOMS360 (uExel's own product) live. Nothing here names a client, a date or a count,
+         so it never goes out of date. The screens are illustrative and their data is sample data. -->
+    <div class="ux-hero__visual">
+      <div class="ux-stage ux-loop" id="heroStage" role="img" aria-label="Illustrative screens of uExel's work at three stages. Up next: a patient app prototype in design. In progress: code that publishes lab results from LIS360 to HOMS360, with tests passing and a deploy running. Delivered: the HOMS360 outpatient dashboard, live.">
 
-    <!-- Main window · project summary + latest completed -->
-    <div class="ux-layer ux-layer--main" style="--depth:.6">
-      <div class="ux-float" style="--fd:0s">
-        <div class="ux-win ux-win--main ux-stage-in" style="--d:1">
-          <div class="ux-win__bar">
-            <span class="ux-win__dots"><i></i><i></i><i></i></span>
-            <span class="ux-win__title">Projects · Overview</span>
-            <span class="ux-live"><span class="ux-pulse-dot"></span>Live</span>
+        <!-- Up next · a prototype in design -->
+        <div class="ux-layer ux-layer--design" style="--depth:.45">
+          <div class="ux-win ux-design ux-stage-in" style="--d:1">
+            <div class="ux-win__bar">
+              <span class="ux-win__dots"><i></i><i></i><i></i></span>
+              <span class="ux-win__title">Patient app · Prototype</span>
+              <span class="ux-state ux-state--next"><svg class="ux-i" aria-hidden="true"><use href="#i-calendar"/></svg>Up next</span>
+            </div>
+            <div class="ux-design__canvas">
+              <div class="ux-proto__frame">
+                <span class="ux-proto__label">Book a visit</span>
+                <div class="ux-phone">
+                  <i class="ux-phone__notch"></i>
+                  <i class="ux-sk ux-sk--title"></i>
+                  <i class="ux-sk ux-sk--field"></i>
+                  <span class="ux-phone__grid"><i></i><i></i><i></i><i></i></span>
+                  <i class="ux-sk ux-sk--btn"></i>
+                </div>
+              </div>
+              <span class="ux-proto__link"></span>
+              <div class="ux-proto__frame is-sel">
+                <span class="ux-proto__label">Pick a slot</span>
+                <div class="ux-phone">
+                  <i class="ux-phone__notch"></i>
+                  <i class="ux-sk ux-sk--title"></i>
+                  <span class="ux-phone__cal"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="ux-phone__chips"><i></i><i class="on"></i><i></i></span>
+                  <i class="ux-sk ux-sk--line"></i>
+                  <i class="ux-sk ux-sk--btn"></i>
+                </div>
+              </div>
+              <span class="ux-proto__link"></span>
+              <div class="ux-proto__frame">
+                <span class="ux-proto__label">Confirmed</span>
+                <div class="ux-phone">
+                  <i class="ux-phone__notch"></i>
+                  <span class="ux-phone__ok"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  <i class="ux-sk ux-sk--line ux-sk--center"></i>
+                  <i class="ux-sk ux-sk--short ux-sk--center"></i>
+                  <i class="ux-sk ux-sk--ghost"></i>
+                </div>
+              </div>
+              <span class="ux-pin"><b>BA</b><span>Add a reminder step</span></span>
+              <span class="ux-cursor"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1l10 8.2-4.6.5 2.6 5.2-2 .9-2.5-5.2L1 14z"/></svg><span>UX design</span></span>
+            </div>
           </div>
-          <div class="ux-win__body ux-dash">
-            <div class="ux-dash__side" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
-            <div class="ux-dash__main">
-              <div class="ux-dash__kpis">
-                <div class="ux-kpi"><span>Completed</span><strong>1,100+</strong><em class="up">since 2011</em></div>
-                <div class="ux-kpi"><span>Underway</span><strong>18</strong><em class="down">6 in testing</em></div>
-                <div class="ux-kpi ux-kpi--ai"><span>In queue <b>Next</b></span><strong>7</strong><em class="up">scoped &amp; ready</em></div>
+        </div>
+
+        <!-- Delivered · HOMS360 live -->
+        <div class="ux-layer ux-layer--live" style="--depth:.9">
+          <div class="ux-float" style="--fd:-2.4s">
+            <div class="ux-win ux-live ux-stage-in" style="--d:2">
+              <div class="ux-win__bar">
+                <span class="ux-win__dots"><i></i><i></i><i></i></span>
+                <span class="ux-win__title">HOMS360 · Outpatients</span>
+                <span class="ux-state ux-state--live"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg>Delivered</span>
               </div>
-              <div class="ux-dash__chart">
-                <div class="ux-dash__chart-head"><span>Deliveries · 12 months</span><span class="ux-legend"><i></i>Delivered <i class="f"></i>Planned</span></div>
-                <svg viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#096dd9" stop-opacity=".22"/><stop offset="1" stop-color="#096dd9" stop-opacity="0"/></linearGradient></defs>
-                  <path class="ux-grid-line" d="M0 28H320M0 56H320M0 84H320"/>
-                  <path class="ux-area" d="M0 86 L26 80 L52 84 L78 70 L104 74 L130 60 L156 64 L182 50 L208 54 L234 40 L234 110 L0 110Z" fill="url(#areaGrad)"/>
-                  <path class="ux-line ux-draw" pathLength="1" d="M0 86 L26 80 L52 84 L78 70 L104 74 L130 60 L156 64 L182 50 L208 54 L234 40"/>
-                  <path class="ux-line ux-line--forecast ux-draw ux-draw--late" pathLength="1" d="M234 40 L260 36 L286 28 L312 22"/>
-                  <circle class="ux-chart-dot" cx="234" cy="40" r="4"/>
-                </svg>
-              </div>
-              <div class="ux-dash__rows">
-                <div class="ux-row"><span class="ux-row__ico"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg></span><span>Hospital management go-live</span><em>Completed</em></div>
-                <div class="ux-row"><span class="ux-row__ico"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg></span><span>Odoo ERP rollout · retail</span><em>Completed</em></div>
+              <div class="ux-live__body">
+                <span class="ux-live__side">
+                  <span class="is-on"><svg class="ux-i" aria-hidden="true"><use href="#i-grid"/></svg></span>
+                  <span><svg class="ux-i" aria-hidden="true"><use href="#i-users"/></svg></span>
+                  <span><svg class="ux-i" aria-hidden="true"><use href="#i-bed"/></svg></span>
+                  <span><svg class="ux-i" aria-hidden="true"><use href="#i-flask"/></svg></span>
+                  <span><svg class="ux-i" aria-hidden="true"><use href="#i-file-search"/></svg></span>
+                </span>
+                <div class="ux-live__main">
+                  <div class="ux-live__kpis">
+                    <span class="ux-kpi"><span>Patients seen</span><b>128</b><em>▲ 6% this week</em></span>
+                    <span class="ux-kpi"><span>Average wait</span><b>14 min</b><em>▼ 3 min</em></span>
+                    <span class="ux-kpi"><span>Beds in use</span><b>82%</b><em class="is-flat">of 240</em></span>
+                  </div>
+                  <div class="ux-live__rows">
+                    <span class="ux-live__row"><span>A-041</span><span>Cardiology</span><span class="ux-st ux-st--run">With doctor</span></span>
+                    <span class="ux-live__row"><span>A-042</span><span>Pediatrics</span><span class="ux-st ux-st--wait">Waiting</span></span>
+                    <span class="ux-live__row"><span>A-043</span><span>Pathology</span><span class="ux-st ux-st--ok">Sent to LIS360</span></span>
+                  </div>
+                  <div class="ux-live__chart">
+                    <span class="ux-live__chart-head"><b>Visits by hour</b><span>Today</span></span>
+                    <span class="ux-bars"><i style="--h:34"></i><i style="--h:58"></i><i style="--h:86"></i><i style="--h:100"></i><i style="--h:72"></i><i style="--h:64"></i><i class="on" style="--h:80"></i><i style="--h:22"></i></span>
+                    <span class="ux-bars__x"><span>08:00</span><span>11:00</span><span>14:00</span></span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Assistant panel · projects in the queue -->
-    <div class="ux-layer ux-layer--ai" style="--depth:1.3">
-      <div class="ux-float" style="--fd:-2.4s">
-        <div class="ux-win ux-win--ai ux-stage-in" style="--d:3">
-          <div class="ux-ai-head"><span class="ux-icon-tile ux-icon-tile--blue ux-icon-tile--xs"><svg class="ux-i" aria-hidden="true"><use href="#i-spark"/></svg></span><span><strong>Delivery assistant</strong><small>Grounded in the project board</small></span></div>
-          <p class="ux-bubble ux-bubble--user">What's next in the queue?</p>
-          <div class="ux-bubble ux-bubble--ai">
-            <span class="ux-typing" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="ux-bubble__answer">7 projects are scoped. An Odoo ERP rollout kicks off next, then a clinic LIS integration.</span>
+        <!-- In progress · code in build -->
+        <div class="ux-layer ux-layer--code" style="--depth:1.4">
+          <div class="ux-float" style="--fd:-4.8s">
+            <div class="ux-win ux-code-win ux-stage-in" style="--d:3">
+              <div class="ux-code-win__tabs">
+                <span class="ux-code-win__tab is-on">lab-results.ts</span>
+                <span class="ux-code-win__tab">results.test.ts</span>
+                <span class="ux-state ux-state--run"><span class="ux-pulse-dot"></span>In progress</span>
+              </div>
+<pre class="ux-code-win__code"><code><span class="ln"><span class="k">import</span> { lis360, homs360 } <span class="k">from</span> <span class="s">"@uexel/clients"</span>;</span><span class="ln"> </span><span class="ln"><span class="k">export async function</span> <span class="f">publishResult</span>(id: <span class="t">string</span>) {</span><span class="ln">  <span class="k">const</span> report = <span class="k">await</span> lis360.<span class="f">verify</span>(id);</span><span class="ln">  <span class="k">await</span> homs360.<span class="f">attach</span>(report);</span><span class="ln">  <span class="k">return</span> <span class="f">notify</span>(report.doctor, <span class="s">"Result ready"</span>);<i class="ux-caret"></i></span><span class="ln">}</span></code></pre>
+              <div class="ux-term">
+                <span class="ux-term__line"><span class="ux-term__dim">$</span> npm test</span>
+                <span class="ux-term__line ux-term__ok"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg>248 passed · 0 failed</span>
+                <span class="ux-term__line ux-term__deploy">Deploying to staging<span class="ux-term__bar"><i></i></span></span>
+              </div>
+            </div>
           </div>
-          <div class="ux-ai-actions"><span class="ux-mini-btn">Plan kick-off</span><span class="ux-mini-btn ux-mini-btn--ghost">View queue</span></div>
         </div>
+
       </div>
     </div>
-
-    <!-- Code / pipeline panel · a project underway -->
-    <div class="ux-layer ux-layer--code" style="--depth:1">
-      <div class="ux-float" style="--fd:-4.2s">
-        <div class="ux-win ux-win--code ux-stage-in" style="--d:4">
-          <div class="ux-code__tab"><span class="ux-win__dots"><i></i><i></i><i></i></span>patient-portal · underway</div>
-          <pre class="ux-code"><code><span class="f">project</span>(<span class="n">"Patient portal app"</span>, {
-  <span class="k">status</span>: <span class="n">"underway"</span>, <span class="k">sprint</span>: <span class="n">"6 of 8"</span>,
-  <span class="k">next</span>: <span class="n">"AI triage release"</span>
-});</code></pre>
-          <div class="ux-pipe">
-            <span class="ux-pipe__step is-done"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg>Design</span>
-            <span class="ux-pipe__step is-done"><svg class="ux-i" aria-hidden="true"><use href="#i-check"/></svg>Build</span>
-            <span class="ux-pipe__step is-run"><span class="ux-pulse-dot"></span>Testing</span>
-          </div>
-          <span class="ux-pipe__bar"><i></i></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Monitor chip · delivery health -->
-    <div class="ux-layer ux-layer--chip" style="--depth:1.6">
-      <div class="ux-float" style="--fd:-1.2s">
-        <div class="ux-monitor ux-stage-in" style="--d:5">
-          <span class="ux-pulse-dot ux-pulse-dot--green"></span>
-          <span><strong>Delivery health</strong><small>18 underway · on schedule</small></span>
-        </div>
-      </div>
-    </div>
-
-    <span class="ux-stage__tag">Illustrative interface</span>
-  </div>
-</div>

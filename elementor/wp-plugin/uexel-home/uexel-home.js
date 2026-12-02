@@ -116,6 +116,7 @@
       item.addEventListener("mouseleave", function () { timer = setTimeout(close, 140); });
     }
     item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) close(); });
+    item.addEventListener("click", function (e) { if (e.target.closest(".ux-menu a")) close(); });
     item.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); btn.focus(); } });
   });
   doc.addEventListener("click", function (e) { if (!e.target.closest(".ux-has-menu")) closeMenus(); });
@@ -166,18 +167,27 @@
     hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
   }
 
-  /* 7 · Stepping carousels (logos, technologies, insights) -----------------
-     Thoughtworks-style: the track moves one slide at a time on a 1 s ease,
-     loops seamlessly through a cloned set, and has pause / previous / next.
-     Autoplay stops for reduced motion, on hover or focus, and off-screen.  */
+  /* 7 · Carousels -----------------------------------------------------------
+     [data-marquee] (logos, technologies): a continuous right-to-left loop
+     through a cloned set; CSS runs it and stops it on hover or focus, and
+     .ux-loop pauses it off-screen. The value is seconds per item. Under
+     reduced motion it stays still and scrolls sideways instead.
+     Otherwise (insights) Thoughtworks-style stepping: one slide at a time on
+     a 1 s ease with pause / previous / next; autoplay stops for reduced
+     motion, on hover or focus, and off-screen.                             */
   $$("[data-carousel]").forEach(function (car) {
     var track = $(".ux-carousel__track", car);
     if (!track) return;
     var slides = $$(".ux-carousel__slide", track);
     var n = slides.length;
     if (n < 2) return;
-    var interval = parseInt(car.getAttribute("data-autoplay"), 10) || 0;
+    var marquee = car.hasAttribute("data-marquee");
     var toggle = $('[data-c="toggle"]', car);
+    if (marquee && reduceMotion) {
+      car.classList.add("is-static");
+      if (toggle) toggle.hidden = true;
+      return;
+    }
     var prev = $('[data-c="prev"]', car), next = $('[data-c="next"]', car), count = $('[data-c="count"]', car);
     slides.forEach(function (s) {
       var c = s.cloneNode(true);
@@ -188,6 +198,18 @@
       $$("[id]", c).forEach(function (el) { el.removeAttribute("id"); });
       track.appendChild(c);
     });
+    if (marquee) {
+      car.style.setProperty("--dur", (n * (parseFloat(car.getAttribute("data-marquee")) || 3)) + "s");
+      car.classList.add("is-marquee");
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.addEventListener("click", function () {
+          toggle.setAttribute("aria-pressed", String(car.classList.toggle("is-held")));
+        });
+      }
+      return;
+    }
+    var interval = parseInt(car.getAttribute("data-autoplay"), 10) || 0;
     var idx = 0, timer = null, inView = false, hoverPaused = false;
     var userPaused = reduceMotion || !interval;
     if (toggle) {
@@ -239,79 +261,7 @@
     place(false);
   });
 
-  /* 8 · Intro: particle infinity (canvas) ---------------------------------
-     Particles flow along a lemniscate; the "engineering" lobe scatters into
-     a cloud while the "AI" lobe stays tight. Static outline without JS,
-     one still frame for reduced motion, paused while off-screen.          */
-  $$(".ux-infinity").forEach(function (fig) {
-    var cv = $(".ux-infinity__canvas", fig);
-    var ctx = cv && cv.getContext && cv.getContext("2d");
-    if (!ctx) return;
-    var W = 0, H = 0, parts = [], running = false, rafId = null;
-    var N = window.innerWidth < 760 ? 1100 : 2600;
-    var TAU = Math.PI * 2;
-    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
-    for (var i = 0; i < N; i++) {
-      var core = Math.random() < 0.42;
-      parts.push({
-        t: Math.random() * TAU,
-        sp: (0.0011 + Math.random() * 0.0016) * (core ? 1.25 : 1),
-        ox: gauss(), oy: gauss(),
-        d: core ? 0.008 + Math.random() * 0.01 : 0.05 + Math.pow(Math.random(), 1.5) * 0.36,
-        r: core ? 0.8 + Math.random() * 1 : 0.6 + Math.random() * 1.4,
-        a: core ? 0.6 + Math.random() * 0.4 : 0.32 + Math.random() * 0.6,
-        w: Math.random() < 0.12
-      });
-    }
-    function size() {
-      var r = fig.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function draw(step) {
-      ctx.clearRect(0, 0, W, H);
-      var sx = W * 0.43, sy = H * 1.05, cx0 = W / 2, cy0 = H / 2;
-      // soft luminous guide line under the particles
-      ctx.beginPath();
-      for (var g = 0; g <= 160; g++) {
-        var tg = g / 160 * TAU, sg = Math.sin(tg), cg = Math.cos(tg), dg = 1 + sg * sg;
-        var gx = cx0 + (cg / dg) * sx, gy = cy0 + (sg * cg / dg) * sy;
-        if (g) ctx.lineTo(gx, gy); else ctx.moveTo(gx, gy);
-      }
-      ctx.strokeStyle = "rgba(95,179,230,0.07)"; ctx.lineWidth = 9; ctx.stroke();
-      ctx.strokeStyle = "rgba(150,210,255,0.16)"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.globalCompositeOperation = "lighter";
-      for (var k = 0; k < parts.length; k++) {
-        var p = parts[k];
-        if (step) p.t += p.sp;
-        var s = Math.sin(p.t), c = Math.cos(p.t), den = 1 + s * s;
-        var x = c / den, y = (s * c) / den;
-        var spread = (1 - x) / 2;
-        var dd = p.d * (0.12 + spread * spread * spread * 5);
-        var px = cx0 + (x + p.ox * dd) * sx;
-        var py = cy0 + (y + p.oy * dd * 0.7) * sy;
-        var mix = (x + 1) / 2;
-        var rr = p.w ? 235 : Math.round(9 + 86 * mix), gg = p.w ? 245 : Math.round(109 + 70 * mix), bb = p.w ? 255 : Math.round(217 + 13 * mix);
-        ctx.fillStyle = "rgba(" + rr + "," + gg + "," + bb + "," + p.a.toFixed(2) + ")";
-        ctx.fillRect(px, py, p.r, p.r);
-      }
-      ctx.globalCompositeOperation = "source-over";
-    }
-    function loop() { draw(true); rafId = running ? requestAnimationFrame(loop) : null; }
-    size();
-    fig.classList.add("is-live");
-    draw(false);
-    window.addEventListener("resize", function () { size(); if (!running) draw(false); });
-    if (reduceMotion) return;
-    onView([fig], function (el, visible) {
-      running = visible;
-      if (visible && !rafId) rafId = requestAnimationFrame(loop);
-    }, { threshold: 0 });
-  });
-
-  /* 9 · Cursor spotlight on cards (HatchWorks) ---------------------------- */
+  /* 8 · Cursor spotlight on cards (HatchWorks) ---------------------------- */
   if (finePointer && !reduceMotion) {
     $$(".ux-spot").forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
@@ -322,9 +272,9 @@
     });
   }
 
-  /* 10 · Industries spotlight (Accenture) ---------------------------------
-     Hovering or focusing an industry in the list swaps the featured panel
-     with a curtain reveal. The list items stay ordinary links.            */
+  /* 9 · Industries spotlight (Accenture) ---------------------------------
+     Hovering, clicking or focusing an industry in the list swaps the
+     featured panel with a curtain reveal. The rows are buttons.           */
   $$("[data-spotlight]").forEach(function (sp) {
     var rows = $$(".ux-spot-row", sp), panels = $$(".ux-spot-panel", sp);
     if (!rows.length || rows.length !== panels.length) return;
@@ -334,10 +284,12 @@
       if (i === cur) return;
       panels[cur].classList.remove("is-active", "is-shown");
       rows[cur].classList.remove("is-active");
+      rows[cur].setAttribute("aria-pressed", "false");
       cur = i;
       var p = panels[i];
       p.classList.add("is-active");
       rows[i].classList.add("is-active");
+      rows[i].setAttribute("aria-pressed", "true");
       if (!seen) return;
       requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add("is-shown"); }); });
     }
@@ -347,13 +299,14 @@
         r.addEventListener("mouseleave", function () { clearTimeout(t); });
       }
       r.addEventListener("focus", function () { show(i); });
+      r.addEventListener("click", function () { show(i); });
     });
     if (!seen) onView([sp], function (el, visible, io) {
       if (visible) { seen = true; panels[cur].classList.add("is-shown"); if (io) io.unobserve(el); }
     }, { threshold: 0.25 });
   });
 
-  /* 11 · Process stepper: the line fills with scroll, steps light up ------ */
+  /* 10 · Process stepper: the line fills with scroll, steps light up ------ */
   $$(".ux-stepper").forEach(function (tl) {
     var steps = $$(".ux-pstep", tl);
     var ticking = false, active = false;
@@ -381,74 +334,7 @@
     }, { threshold: 0 });
   });
 
-  /* 12 · Testimonials: controls only when there is more than one ---------- */
-  $$(".ux-testi").forEach(function (wrap) {
-    var slides = $$(".ux-testi__slide", wrap);
-    var ctrls = $(".ux-testi__controls", wrap);
-    if (slides.length < 2 || !ctrls) return;
-    var idx = 0, t = null, count = $(".ux-testi__count", wrap);
-    ctrls.hidden = false;
-    function show(i) {
-      idx = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle("is-active", k === idx); s.setAttribute("aria-hidden", String(k !== idx)); });
-      if (count) count.textContent = (idx + 1) + " / " + slides.length;
-      clearTimeout(t);
-      if (!reduceMotion) t = setTimeout(function () { show(idx + 1); }, 8000);
-    }
-    $('[data-t="prev"]', wrap).addEventListener("click", function () { show(idx - 1); });
-    $('[data-t="next"]', wrap).addEventListener("click", function () { show(idx + 1); });
-    wrap.addEventListener("mouseenter", function () { clearTimeout(t); });
-    wrap.addEventListener("mouseleave", function () { show(idx); });
-    show(0);
-  });
-
-  /* 13 · CTA tabs with a sliding glider (HatchWorks) ---------------------- */
-  $$(".ux-tabs").forEach(function (tabs) {
-    var btns = $$(".ux-tab", tabs), glider = $(".ux-tabs__glider", tabs);
-    var panels = btns.map(function (b) { return doc.getElementById(b.getAttribute("aria-controls")); });
-    if (panels.some(function (p) { return !p; })) return;
-    var wrap = panels[0].parentElement, cur = 0;
-    function move() {
-      if (!glider) return;
-      var b = btns[cur];
-      glider.style.setProperty("--gw", b.offsetWidth + "px");
-      glider.style.setProperty("--gx", b.offsetLeft + "px");
-    }
-    function select(i, focus) {
-      if (i === cur) { if (focus) btns[i].focus(); return; }
-      var h0 = wrap.offsetHeight;
-      btns.forEach(function (b, k) {
-        var on = k === i;
-        b.setAttribute("aria-selected", String(on));
-        b.tabIndex = on ? 0 : -1;
-        panels[k].hidden = !on;
-        panels[k].classList.toggle("is-entering", on);
-      });
-      cur = i;
-      move();
-      if (focus) btns[i].focus();
-      if (reduceMotion) return;
-      var h1 = wrap.offsetHeight;
-      wrap.style.height = h0 + "px";
-      void wrap.offsetHeight;
-      wrap.style.height = h1 + "px";
-      setTimeout(function () { wrap.style.height = ""; }, 360);
-    }
-    btns.forEach(function (b, i) {
-      b.addEventListener("click", function () { select(i); });
-      b.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          select((cur + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length, true);
-        }
-      });
-    });
-    move();
-    window.addEventListener("resize", move);
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(move);
-  });
-
-  /* 14 · Floating "right fit" bar (WebPhase) ------------------------------
+  /* 11 · Floating "right fit" bar (WebPhase) ------------------------------
      Appears once the hero has scrolled away, hides near the contact
      section and footer, and stays dismissed for the session.              */
   var fit = $("#uxFitbar");
@@ -479,6 +365,6 @@
     }
   }
 
-  /* 15 · Footer year ------------------------------------------------------ */
+  /* 12 · Footer year ------------------------------------------------------ */
   var y = $("#uxYear"); if (y) y.textContent = new Date().getFullYear();
 })();

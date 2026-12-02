@@ -38,11 +38,10 @@ A single marketing homepage (no other pages are in scope). The section flow is:
 8. Industries (black): spotlight panel with a list of six industries, then industry solutions
 9. Process: seven-step stepper on a scroll-linked line, then three phase cards
 10. Why uExel: stats, reasons, affiliations, offices
-11. Testimonial (dark)
-12. Technology
-13. Insights
-14. Final CTA with tabs (start a project / contact details) and a floating CTA bar
-15. Footer
+11. Technology
+12. Insights
+13. Final CTA (button, email and phone in plain text, next steps, offices) and a floating CTA bar
+14. Footer
 
 The primary action is **Discuss your project**, which currently opens `mailto:info@uexel.com`.
 
@@ -50,7 +49,7 @@ The primary action is **Discuss your project**, which currently opens `mailto:in
 
 - **Name:** "uExel" in running copy. The logo is a white serif "u" in a blue square, then "Exel" in black, with the tagline "Executing ideas".
 - **Type:** Poppins 600 sentence-case headings with exactly one Instrument Serif italic accent word in signal blue (`#096dd9`).
-- **Palette:** white/cloud/mist ground, ink `#0a0d11`, navy `#0a2e49`/`#0d3a5c` showcase surfaces, dark bands `#070d16` (intro, services, testimonials) and one black band `#050608` (industries). DESIGN.md has the full system.
+- **Palette:** white/cloud/mist ground, ink `#0a0d11`, navy `#0a2e49`/`#0d3a5c` showcase surfaces, dark bands `#070d16` (intro, services) and one black band `#050608` (industries). DESIGN.md has the full system.
 - **Visual references** for section grammar (user plan, 2026-11-27): Thoughtworks, Master of Code, HatchWorks, MASK AI, WebPhase, Globant and Accenture, two per section; ARCHITECTURE.md lists which section follows which. Layouts and motion are rebuilt in uExel's own type, colours, copy and assets; nothing is copied from those sites.
 
 ## Evidence on Hand (verified 2026-11-27 against uexel.com)
@@ -79,13 +78,16 @@ The primary action is **Discuss your project**, which currently opens `mailto:in
 - Contradictory figures: 93% vs 100% recurring customers; 600+/800+/1,600+ developers; customer and country counts; 5,000+ clients; 6,000+ projects.
 
 **Needs client confirmation:**
-- The one testimonial (Dr. Udo Richter, Director, Uconnect). It's published on uexel.com, but the same quote appears there under five company names.
+- The one testimonial (Dr. Udo Richter, Director, Uconnect). It's published on uexel.com, but the same quote appears there under five company names. **Removed from the page on 2026-12-02 until confirmed** (user decision).
 - Logo permissions.
-- Which ISO standard is held.
+- Which ISO standard is held. **ISO removed from the page on 2026-12-02 until confirmed** (user decision).
+- SDA Technology Hub is uExel's own initiative, so it was removed from the "Clients & partners" strip on 2026-12-02 (user decision). It stays as an office and in the About copy.
 
-**No blog exists yet.** The Insights cards link to guide content on existing uexel.com pages and use those pages' own headings.
+**No blog exists yet.** The Insights cards summarise guide content on existing uexel.com pages and use those pages' own headings. Their titles and "Read the guide" keep their styling but have no destination.
 
-All interface visuals (hero, case studies) are illustrative and are labelled "Illustrative interface" or "Representative interface".
+**No links to uexel.com (user decision 2026-12-02).** Header, drawer and footer service and industry items jump to the matching section on this page. Everywhere else (work tiles, "Explore LIS360", "View all products & work", service titles and tags, engagement cards, industry links, Insights cards) the buttons keep their styling and hover effects, but have no destination: they are `<a>` elements without `href`, ready to receive new links. The `info@uexel.com` email links stay.
+
+All interface visuals (hero, case studies) are representative and labelled as such. The hero went through a delivery dashboard with placeholder counts, an LIS360 sample trace and a project board, all on 2026-12-02. It now shows three realistic screens, one per stage of uExel's work: **up next**, a patient app prototype in design (phone wireframes, a comment, a collaborator cursor); **in progress**, lab-results code in an editor with tests passing and a deploy running; **delivered**, the HOMS360 outpatient dashboard, live. Each window carries its state chip (Up next, In progress, Delivered). It names no client, date or project count, so it never needs updating (user request, 2026-12-02). The screens are illustrative and their data is sample data; the visible "representative" tag was removed by the user, and the aria-label says the screens are illustrative.
 
 ## Product Principles
 
@@ -99,7 +101,7 @@ All interface visuals (hero, case studies) are illustrative and are labelled "Il
 
 Target WCAG 2.2 AA in practice:
 - body text contrast ≥ 7:1, accent text ≥ 4.6:1
-- keyboard-operable menu, drawer and tabs, with visible focus
+- keyboard-operable menu, drawer and carousels, with visible focus
 - semantic heading order and a skip link
 - full `prefers-reduced-motion` support
 - content stays visible without JS

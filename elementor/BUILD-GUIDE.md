@@ -13,7 +13,7 @@ The static build (`index.html` + `assets/`) is the reference design and the sing
 |---|---|
 | `index.html` | The full homepage. Open it in a browser to see the target. |
 | `assets/css/uexel-home.css` | Every style: tokens, motion, the 15 sections, responsive rules, and an Elementor compatibility layer (§18b). All selectors are prefixed `ux-`. |
-| `assets/js/uexel-home.js` | Vanilla JS, no dependencies (23 KB raw, 7 KB gzipped). It handles reveals, staggering, count-ups, the header, dropdowns, the drawer, hero parallax, the stepping carousels, the intro particle canvas, the card spotlight, the industries spotlight, the process stepper, the testimonial slider, the CTA tabs, the floating CTA bar and pausing loops while they're off-screen. |
+| `assets/js/uexel-home.js` | Vanilla JS, no dependencies (23 KB raw, 7 KB gzipped). It handles reveals, staggering, count-ups, the header, dropdowns, the drawer, hero parallax, the stepping carousels, the card spotlight, the industries spotlight, the process stepper, the floating CTA bar and pausing loops while they're off-screen. |
 | `elementor/snippets/*.html` | 18 paste-ready blocks for Elementor **HTML** widgets (interface mockups, carousels, SVG and canvas animations, the industries spotlight, the CTA card, header, footer). |
 | `elementor/wp-plugin/uexel-home/` | A small plugin: enqueues CSS/JS/fonts, adds the `ux-page` body class, the motion gate, the icon sprite and the sticky header. Bundles the images. |
 | `tools/extract-snippets.mjs` | Regenerates the snippets and the plugin folder from `index.html`. |
@@ -54,10 +54,10 @@ Elementor Free lets you set **Advanced → CSS Classes** on every container and 
 | Element | Widget | CSS classes | Notes |
 |---|---|---|---|
 | Eyebrow label | Heading (tag `p`) | `ux-eyebrow` | |
-| Section heading | Heading (tag `h2`) | `ux-h2` | Title field accepts HTML: `Real solutions. Meaningful <span class="ux-accent">impact.</span>`. Use exactly **one** accent per heading. |
+| Section heading | Heading (tag `h2`) | `ux-h2` | Title field accepts HTML: `Our own products, and the ERP we <span class="ux-accent">implement.</span>`. Use exactly **one** accent per heading. |
 | Lede paragraph | Text Editor | `ux-lede` | |
 | Section head row | Container | `ux-head` | Two children: a container (eyebrow + heading) and the lede. |
-| Primary button | Button | `ux-btn--dark` | Icon: arrow-right, position *After*. Add `ux-btn--sm` for the small size. `ux-btn--orb` is the blue button with a round arrow. |
+| Primary button | Button | `ux-btn--dark` | Icon: arrow-right, position *After*. Add `ux-btn--sm` for the small size. Every contact button uses this style and the label "Discuss your project"; on dark cards use `ux-btn--white`. |
 | Secondary button | Button | `ux-btn--line` | `ux-btn--white` / `ux-btn--glass` on dark backgrounds. |
 | Service card | Container | `ux-bx ux-spot` | Children: Icon, Heading, Text Editor widgets with the `ux-bx__*` classes (§3 · 06). |
 | Text link | Button | `ux-tw-link` | Thoughtworks-style link with a blue chevron icon after the text. |
@@ -79,7 +79,7 @@ Each tree shows container nesting. `[W: …]` marks a widget and `{…}` marks C
 
 ### 01 · Header
 
-The plugin prints `site-header.html` at `wp_body_open`. It contains the logo, a mega menu with four service groups and an AI feature link, an Industries dropdown, Work / AI / Process / Company anchors, the CTA and the mobile drawer. It's sticky, picks up a hairline and shadow on scroll, opens on hover or click, closes with Esc and works with the keyboard.
+The plugin prints `site-header.html` at `wp_body_open`. It contains the logo, a mega menu with four service groups and an AI feature link, an Industries dropdown, Work / AI / Process / Company anchors, the CTA and the mobile drawer. It's sticky, picks up a hairline and shadow on scroll, opens on hover or click, closes with Esc and works with the keyboard. Since 2026-12-02 no menu item links to uexel.com: Services items jump to `#services` and Industries items to `#industries`, and the dropdown closes once an item is chosen. The drawer does the same.
 
 To edit the links, change `index.html`, re-run the tool and re-upload the plugin.
 
@@ -92,28 +92,28 @@ Container {ux-hero}                      ← no ux-section (hero has its own pad
 ├─ HTML [snippet: hero-bg]               ← optional: copy the .ux-hero__bg div from index.html
 └─ Container {ux-wrap ux-hero__grid}
    ├─ Container {ux-hero__copy}
-   │  ├─ [W: Heading p]   {ux-chip}      "Software engineering · AI integration · Since 2011"
-   │  ├─ [W: Heading h1]  {ux-display}   Engineering <span class="ux-accent">intelligent</span> software for what's next.
+   │  ├─ [W: Heading p]   {ux-eyebrow}   "Software engineering · AI integration · Since 2011"
+   │  ├─ [W: Heading h1]  {ux-display}   Custom software, ERP and healthcare systems, <span class="ux-accent">engineered</span> to last.
    │  ├─ [W: Text Editor] {ux-lede}
    │  ├─ Container {ux-actions}  → [W: Button {ux-btn--dark}] [W: Button {ux-btn--line}]
    │  └─ [W: Text Editor] {ux-hero__proof} ← a <ul> with three <li><strong>…</strong><span>…</span></li>
    └─ [W: HTML] snippet: hero-visual
 ```
 
-- **Motion:** headline, lede and buttons stagger in on load (`ux-hero-in` with `--d`), or use Elementor Entrance *Fade In Up* with 0 / 90 / 180 / 270 ms delays. The interface panels pop in, float and follow the pointer (desktop only). Data comets travel the wires, status dots pulse and the chart line draws.
-- **Mobile:** the visual stacks under the copy. The code panel and wires hide, and floating stops below 760 px.
+- **Visual:** three realistic screens, one per stage of uExel's work: **up next**, a patient app prototype in design (phone wireframes, a comment, a collaborator cursor); **in progress**, lab-results code in an editor with tests passing and a deploy running; **delivered**, the HOMS360 outpatient dashboard, live. Each window carries its state chip (Up next, In progress, Delivered). It names no client, date or project count, so it never needs updating (user request, 2026-12-02). The screens are illustrative and their data is sample data. Nothing in it needs updating. Paste the snippet as is; it needs only the stylesheet and the icon sprite.
+- **Motion:** headline, lede and buttons stagger in on load (`ux-hero-in` with `--d`), or use Elementor Entrance *Fade In Up* with 0 / 90 / 180 / 270 ms delays. The trace window and the report pop in, the five trace steps light up one after another, then the HOMS360 note appears. The panels float and follow the pointer (desktop only). Under reduced motion every step is lit from the start.
+- **Mobile:** the visual stacks under the copy, the panels grow, the HOMS360 note hides, and floating stops below 760 px.
 
 ### 03 · Trust strip — after Master of Code + Thoughtworks
 
 ```
 Container {ux-trust} › Container {ux-wrap}
 ├─ Container {ux-trust__bar ux-stagger}
-│  ├─ [W: Heading h2] {ux-trust__title ux-reveal}   "Clients & partners"
-│  └─ [W: Text Editor] {ux-trust__facts ux-reveal}  ← <ul> of 4 × <li><strong>1,100+</strong>projects delivered</li>
+│  └─ [W: Heading h2] {ux-trust__title ux-reveal}   "Clients & partners"
 └─ [W: HTML] snippet: partner-carousel
 ```
 
-The logos sit in a Thoughtworks-style stepping carousel: one logo every 2.8 s on a 1 s ease, with square pause, previous and next buttons. The script clones the set once for a seamless loop (clones are `aria-hidden`). It pauses on hover or focus, off-screen, and under reduced motion. Logos are greyscale and colour on hover. Only add logos you have permission to show.
+The logos run in a continuous right-to-left loop (`data-marquee="3"`, i.e. 3 s per logo) with soft faded edges and no buttons (user decision 2026-12-02). The script clones the set once so the loop is seamless (clones are `aria-hidden`). It stops while the pointer or focus is on it and pauses off-screen. Under reduced motion it does not move and the row scrolls sideways instead. Logos are greyscale and colour on hover. Only add logos you have permission to show. The fact row that repeated the hero's numbers was removed on 2026-12-02, and so was the SDA Technology Hub logo (uExel's own initiative, not a client).
 
 ### 04 · Introduction — after HatchWorks + Thoughtworks
 
@@ -121,15 +121,15 @@ The logos sit in a Thoughtworks-style stepping carousel: one logo every 2.8 s on
 Container {ux-section ux-section--night ux-intro} › Container {ux-wrap}
 ├─ Container {ux-intro__top}
 │  ├─ Container {ux-intro__copy ux-stagger}
-│  │  ├─ [W: Heading p]  {ux-eyebrow ux-eyebrow--dot ux-reveal}  ← <span class="ux-dot"></span>About uExel
+│  │  ├─ [W: Heading p]  {ux-eyebrow ux-reveal}  About uExel
 │  │  ├─ [W: Heading h2] {ux-intro__title ux-reveal}  Engineering first. <span class="ux-intro__hl">AI where it <span class="ux-accent">earns</span> its place.</span>
 │  │  ├─ [W: Text Editor] {ux-intro__lede ux-reveal}
 │  │  └─ [W: Button] {ux-tw-link ux-tw-link--light ux-reveal}
-│  └─ [W: HTML] snippet: intro-infinity    ← particle infinity (canvas)
+│  └─ [W: HTML] snippet: intro-visual      ← challenges → dependable software, AI on top (HTML + CSS, no JS)
 └─ Grid container 4 cols {ux-beliefs ux-stagger} › 4 × Container {ux-belief ux-reveal}: icon · number · h3 · text
 ```
 
-The canvas draws about 2,600 particles flowing along an infinity curve; the "Engineering" lobe scatters into a cloud and the "AI" lobe stays tight. It pauses off-screen, draws one still frame under reduced motion and falls back to an SVG outline without JavaScript.
+The right side shows what the paragraph says (replaced the particle infinity on 2026-12-02). Three solid layers widen toward the base: 01 Business analysis, 02 Product & UX design, 03 Engineering & QA. On top sits a narrower dashed layer, 04 AI integration, with "Decisions · Speed · Experience". The numbers match the four columns below, and a "Since 2011" ground line sits under the base. On reveal the layers rise from the base up. It is static under reduced motion and needs no JavaScript.
 
 ### 05 · Selected work / case studies ★ — after MASK AI + WebPhase
 
@@ -138,7 +138,7 @@ Container {ux-section ux-section--cloud ux-work}
 └─ Container {ux-wrap}
    ├─ Container {ux-work__head ux-stagger}   ← centred
    │  ├─ eyebrow
-   │  ├─ [W: HTML] h2 with the hand-drawn ring (copy the <h2> from index.html: span.ux-scribble + svg.ux-scribble__ring)
+   │  ├─ [W: Heading h2] {ux-h2 ux-work__title}  Our own products, and the ERP we <span class="ux-accent">implement.</span>
    │  └─ lede
    ├─ Container {ux-feature ux-reveal ux-reveal--scale}     ← MASK AI featured case, 2 columns
    │  ├─ [W: HTML] snippet: case-lis360-visual
@@ -183,18 +183,16 @@ Container {ux-section ux-section--night ux-services} › Container {ux-wrap}
 Container {ux-section ux-ai}
 ├─ [W: HTML] <div class="ux-ai__glow ux-loop" aria-hidden="true"></div>   ← Globant's drifting glow
 ├─ Container {ux-wrap} › Container {ux-ai__intro}
-│  ├─ left: [Heading p {ux-ai__brand}] "uExel › AI integration" (gradient) · [Heading h2 {ux-ai__title}]
+│  ├─ left: [Heading p {ux-eyebrow}] "AI integration" · [Heading h2 {ux-ai__title}]
 │  └─ right {ux-ai__side}: bold lead {ux-ai__lead} · body · [Button {ux-pill-btn}]
-├─ Container {ux-splits}                     ← Thoughtworks 50/50 rows, full width
-│  ├─ Container {ux-split}: [W: HTML] snippet: ai-media-build · Container {ux-split__text}
-│  └─ Container {ux-split ux-split--rev}: Container {ux-split__text} · [W: HTML] snippet: ai-media-run
 └─ Container {ux-wrap}
+   ├─ Grid 2 cols {ux-ai-pair ux-stagger} › 2 × Container {ux-ai-pair__item ux-reveal}: kicker · h3 {ux-ai-pair__title} · text · link {ux-tw-link}
    ├─ Container {ux-gpanel ux-reveal}: head (title + legend) · [Text Editor] <ul class="ux-arrow-grid"> of 8 items
    └─ Grid 3 cols {ux-ways ux-stagger}: Problem first · People in control · Engineered to last
 ```
 
 - **What it shows:** every item pairs an **established service** (solid dot) with an **AI extension** (dashed ring). Keep that distinction whenever you edit the copy.
-- **Motion:** the glow drifts; circuit traces pulse in the blue panel; orbs float in the navy panel; the slash in each wordmark grows in when the panel is revealed; the bar above each principle fills on hover.
+- **Motion:** the glow drifts; the bar above each principle fills on hover. The slashed "Software / AI" and "Workflows / AI" wordmark panels (snippets ai-media-build and ai-media-run) were retired on 2026-12-02; their copy now sits in the two-column pair.
 
 ### 08 · Industries ★ (black) — after Accenture + Globant
 
@@ -205,18 +203,18 @@ Container {ux-section ux-section--black ux-industries} › Container {ux-wrap}
 └─ Container {ux-gpanel ux-gpanel--dark ux-reveal}: head + note ("50+ business domains", count-up) · <ul class="ux-arrow-grid ux-arrow-grid--links">
 ```
 
-- **Behaviour (Accenture "Client spotlight"):** hovering or focusing an industry in the right-hand list swaps the large panel. The illustration reveals with a top-down curtain (1.05 s, `cubic-bezier(.85,0,0,1)`). The list items are ordinary links, so a tap goes straight to the industry page. Without JavaScript, healthcare shows and the list still links out.
+- **Behaviour (Accenture "Client spotlight"):** hovering, clicking, tapping or focusing an industry in the right-hand list swaps the large panel. The illustration reveals with a top-down curtain (1.05 s, `cubic-bezier(.85,0,0,1)`). The list rows are buttons with `aria-pressed` and keep their "Explore" cue. The "More on…" links and the "Our industry solutions" items keep their styling but have no destination. Without JavaScript, healthcare shows.
 - Only industries and products named on uexel.com appear. AI lines are framed as opportunities.
 
 ### 09 · Process ★ — after MASK AI + HatchWorks
 
 ```
 Container {ux-section ux-section--cloud ux-process} › Container {ux-wrap}
-├─ Container {ux-phead ux-stagger}: eyebrow · h2 · lede | link "Start with a conversation"
+├─ Container {ux-phead ux-stagger}: eyebrow · h2 · lede
 ├─ [W: HTML] snippet: process-stepper       ← MASK AI numbered stepper
 ├─ Grid 3 cols {ux-phases ux-stagger} › 3 × Container {ux-phase ux-spot ux-reveal}
 │     eyebrow "01 · Plan" · h3 · serif "Steps 01–03" · bold lead · text · divider · icon list
-└─ Container {ux-pcta ux-reveal}: two-tone statement {ux-pcta__text} · [Button {ux-btn--orb}]
+└─ Container {ux-pcta ux-reveal}: statement {ux-pcta__text} · [Button {ux-btn--dark}] "Discuss your project"
 ```
 
 The line between the round nodes fills as the visitor scrolls; nodes turn solid blue as it reaches them and the current one ripples. Step 04 carries the "+ AI" tag. The stepper is horizontal on desktop and vertical below 1024 px; the phase cards become a swipe row on phones.
@@ -225,43 +223,36 @@ The line between the round nodes fills as the visitor scrolls; nodes turn solid 
 
 ```
 Container {ux-section ux-why} › Container {ux-wrap}
-├─ Container {ux-tw-head ux-stagger}: eyebrow · h2 with the hand-drawn ring (HTML) · text · link {ux-tw-link}
+├─ Container {ux-tw-head ux-stagger}: eyebrow · h2 · text · link {ux-tw-link}
 ├─ Grid 4 cols {ux-results ux-stagger} › 4 × Container {ux-result ux-reveal}: [W: Counter {ux-stat-counter}] + caption
 └─ Container {ux-why-split}
-   ├─ left: h3 {ux-why-split__title} · <ul class="ux-why-list"> · [W: HTML] laurels (<ul class="ux-laurels"> from index.html)
+   ├─ left: h3 {ux-why-split__title} · <ul class="ux-why-list"> · [W: Text Editor] <ul class="ux-affil"> of registrations (PSEB, SECP, P@SHA, D&B)
    └─ right: Image {ux-why-split__media} · h3 {ux-why-split__sub} · text
 ```
 
-Counter settings: 14 / 120 / 1100 (thousand separator on) / 50, suffix `+`. The result cards are Thoughtworks' grey cards with a 6 px base bar; they turn navy on hover (0.6 s ease-in-out). The laurels unfurl when revealed. The photo is `assets/img/photos/code-screen.webp`, converted from the repo's `Hero-bg-2.jpg`.
+Counter settings: 14 / 120 / 1100 (thousand separator on) / 50, suffix `+`. The result cards are Thoughtworks' grey cards with a 6 px base bar; they turn navy on hover (0.6 s ease-in-out). The registrations are a plain two-column list (the laurels and the hand-drawn ring were retired on 2026-12-02, and ISO is left out until the standard is confirmed). The photo is `assets/img/photos/code-screen.webp`, converted from the repo's `Hero-bg-2.jpg`.
 
-### 11 · Testimonials (dark) — after Master of Code + HatchWorks
+### 11 · Testimonials: removed
 
-```
-Container {ux-section ux-section--night ux-testimonials} › Container {ux-wrap}
-├─ Container {ux-shead}: h2 with icon · aside
-└─ [W: HTML] the <div class="ux-testi"> block from index.html
-```
-
-Each slide pairs a blue feature card (a verbatim fragment of the quote plus the client logo) with the full quote card. Quote phrases are highlighted in sky blue. Both cards lift and carry the cursor spotlight. Add more `.ux-testi__slide` items when verified testimonials exist; the previous/next controls and an 8-second autoplay appear automatically. **Verify the current quote before launch (§6).**
+Removed on 2026-12-02 until a client confirms a quote (§6). The page goes from Why uExel straight to Technology. If a confirmed testimonial arrives, add it as a light section with one quote, the person's name, role and company, and no highlighted phrases.
 
 ### 12 · Technology — after Thoughtworks + Globant
 
-`Container {ux-tw-head}` (centred head) › `[W: HTML] snippet: tech-carousel` › `Container {ux-gpanel}` with a 3-column grid `{ux-tech-grid}` of six groups (arrow + title + comma list). The carousel steps every 2.4 s through 22 devicon 2.16.0 SVGs (MIT), stored in `img/tech/` inside the plugin. Logos are greyscale and colour on hover.
+`Container {ux-tw-head}` (centred head) › `[W: HTML] snippet: tech-carousel` › `Container {ux-gpanel}` with a 3-column grid `{ux-tech-grid}` of six groups (arrow + title + comma list). The strip runs the same continuous right-to-left loop as the client logos (`data-marquee="2.4"`, no buttons, stops on hover) through 22 devicon 2.16.0 SVGs (MIT), stored in `img/tech/` inside the plugin. Logos are greyscale and colour on hover.
 
 ### 13 · Insights — after Thoughtworks + Master of Code
 
-`Container {ux-ins-head}` (heading left, lede right) › `[W: HTML] snippet: insights-carousel`. Wide image-and-text cards step every 6.5 s with the next card peeking, a pause button, a "1 / 3" counter and previous/next. The cards link to guide content already published on uexel.com and use those pages' own headings. When the blog goes live, swap in real posts by editing the snippet.
+`Container {ux-ins-head}` (heading left, lede right) › `[W: HTML] snippet: insights-carousel`. Wide image-and-text cards step every 6.5 s with the next card peeking, a pause button, a "1 / 3" counter and previous/next. The cards summarise guide content published on uexel.com and use those pages' own headings. Since 2026-12-02 the titles and "Read the guide" keep their styling but have no destination. When the blog goes live, add real post links (`href`) by editing the snippet.
 
 ### 14 · Final CTA ★ — after HatchWorks + WebPhase
 
 ```
 Container {ux-section ux-cta} › Container {ux-wrap}
-└─ [W: HTML] snippet: cta-card   ← aurora · tab switch · two panels · oversized wordmark
+└─ [W: HTML] snippet: cta-card   ← aurora · heading · button · email and phone · next steps · offices
 [W: HTML] snippet: fit-bar       ← anywhere on the page (it is position: fixed)
 ```
 
-- **Tabs:** "Start a project" (eyebrow, heading, orb button, "See our work", the four "what happens next" steps from uexel.com's contact flow) and "Contact details" (WebPhase pill-labelled office and contact columns). The glider slides between tabs and the panel height animates. Arrow keys switch tabs. Without JavaScript both panels show.
-- **Wordmark:** the letters of "uExel" rise in with a slight overshoot when the card is revealed.
+- **Card:** heading, one line of copy, the white "Discuss your project" button and "See our work", then the email address and phone number in plain text (so visitors without a mail app can still copy them), the four "what happens next" steps from uexel.com's contact flow, and both offices. There are no tabs and no oversized wordmark (both retired on 2026-12-02).
 - **Floating bar:** "Let's find the right fit for your project" appears once the hero has scrolled away, hides near the contact section and footer, and stays dismissed for the session.
 - "Discuss your project" opens `mailto:info@uexel.com`. To use a form, add WPForms Lite or Contact Form 7 (both free) and point the button there.
 
@@ -271,12 +262,14 @@ The last container gets `[W: HTML] snippet: site-footer`, or you can rebuild it 
 
 ---
 
+> **Links.** Buttons and links that used to point to uexel.com keep their look and hover effects but have no destination: they are `<a>` elements without `href` (user decision 2026-12-02). To give one a destination later, add an `href`. This covers the Work tiles, "Explore LIS360", "View all products & work", service titles and tags, two engagement cards, the industry links and the Insights cards. Header, drawer and footer items jump to sections on this page.
+
 ## 4 · Responsive behaviour (built into the stylesheet)
 
 | Width | What changes |
 |---|---|
 | ≤ 1180 px | Service cards go 2 columns; arrow grids go 3 columns; spacing tightens. |
-| ≤ 1024 px | Burger + slide-down drawer; the hero, intro, featured case, AI rows, industries spotlight and testimonial stack; the process stepper becomes vertical; result cards become 2×2. |
+| ≤ 1024 px | Burger + slide-down drawer; the hero, intro, featured case, AI pair and industries spotlight stack; the process stepper becomes vertical; result cards become 2×2. |
 | ≤ 760 px | Single column; the gallery, service cards, engagement cards and process phases become swipe rows; the hero keeps the dashboard + assistant (code panel and wires hide); no floating; the floating CTA bar shows only its button. |
 | ≤ 420 px | The hero proof strip stacks. |
 
@@ -289,8 +282,8 @@ There's no horizontal overflow at 390 / 834 / 1024 / 1280 / 1440 px (checked in 
 - **Weight:** CSS 120 KB raw, 24 KB gzipped (well commented; minify for production). JS 23 KB raw, 7 KB gzipped. Images are WebP/SVG, 4–13 KB each, plus one 75 KB photo; the logo dropped from 279 KB to 13 KB. Enable minification in your cache plugin.
 - **Fonts:** Poppins 400/500/600 and Instrument Serif italic load with `display=swap`. For GDPR or speed, host them locally with OMGF (free) and filter `uexel_home_load_google_fonts` to `false`.
 - **Images:** below-the-fold images are `loading="lazy"` with explicit width and height, so there's no layout shift.
-- **Motion:** only `transform`, `opacity`, `filter` and `stroke-dashoffset` are animated. Loops pause off-screen. Reveals run once. Under `prefers-reduced-motion`, nothing hides, nothing loops, carousels start paused, the particle canvas shows one still frame and the process stepper is fully lit. If the script fails to load, content becomes visible after 2.5 s.
-- **Semantics:** one `h1`, an `h2` per section and `h3` for cards; a skip link; landmark roles; a keyboard-operable menu, drawer, carousels (buttons and arrow keys) and tabs; visible focus rings (sky on dark backgrounds); decorative SVG is `aria-hidden`; the hero visual has a text alternative.
+- **Motion:** only `transform`, `opacity`, `filter` and `stroke-dashoffset` are animated. Loops pause off-screen. Reveals run once. Under `prefers-reduced-motion`, nothing hides, nothing loops, carousels start paused, the intro figure is fully shown and the process stepper is fully lit. If the script fails to load, content becomes visible after 2.5 s.
+- **Semantics:** one `h1`, an `h2` per section and `h3` for cards; a skip link; landmark roles; a keyboard-operable menu, drawer and carousels (buttons and arrow keys); visible focus rings (sky on dark backgrounds); decorative SVG is `aria-hidden`; the hero visual has a text alternative.
 - **Contrast:** body text #374151 on white is 10.3:1; secondary #4b5563 is 7.6:1; accent blue #096dd9 on white is 5.0:1; on-dark #c3cfdb on #0a2e49 is 8.9:1.
 
 ---
@@ -305,10 +298,10 @@ Everything on the page comes from uexel.com (crawled 2026-11-27). These are the 
    - team size: 600+ / 800+ / 1,600+
    - customers: 100+ from 60+ countries / 1,600+ from 40+ / 300+ from 60+
    - "5,000+ clients" and "6,000+ projects" on the healthcare page
-3. **Testimonial.** The quote from Dr. Udo Richter (Director, Uconnect) is used as published. However, uexel.com repeats the same quote under five different companies, so **confirm the attribution and get permission** before launch.
-4. **Partner and accreditation logos and names** (Uconnect, Medit360, Execudea, Green Squad, SDA Technology Hub, Odoo; PSEB, SECP, ISO, D&B, P@SHA in the Why section's laurels): confirm permission, and which ISO standard is held.
+3. **Testimonial.** Removed from the page on 2026-12-02. The quote from Dr. Udo Richter (Director, Uconnect) appears on uexel.com under five different companies; bring a testimonial back only once the client has confirmed the attribution and given permission.
+4. **Partner and accreditation logos and names** (Uconnect, Medit360, Execudea, Green Squad, Odoo; PSEB, SECP, D&B, P@SHA in the Why section): confirm permission. SDA Technology Hub (uExel's own initiative) was taken out of the client strip, and ISO is left out until you confirm which standard is held.
 5. **Insights.** uexel.com has no published blog yet (its "Blogs" link goes to `#`), so the cards link to existing guide pages. Replace them with real posts when available.
-6. **Visuals.** The case-study and hero interfaces are illustrative and labelled as such. The only product screenshots on uexel.com are 642 px wide and too small to use; supply full-resolution screenshots to replace them.
+6. **Visuals.** The case-study and hero interfaces are representative and labelled as such; the hero screens carry sample data and name no client. The only product screenshots on uexel.com are 642 px wide and too small to use; supply full-resolution screenshots to replace them.
 7. **Links.** LinkedIn on uexel.com points to an admin-dashboard URL, so the public company URL is used instead. The uXl-POS product page returns 404, so it isn't linked. The office numbers on the About page (05811-123123) look like placeholders, so only +92 319 4933426 is used.
 8. **Design references.** Sections 03–14 follow the layouts and motion of Thoughtworks, Master of Code, HatchWorks, MASK AI, WebPhase, Globant and Accenture, rebuilt in uExel's own type, colours, copy and assets. No code, images or copy were taken from those sites. Master of Code and Globant block automated browsers, so they were studied from their page structure and an archived 2025 Globant homepage.
 
