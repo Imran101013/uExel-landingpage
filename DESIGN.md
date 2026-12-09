@@ -412,3 +412,14 @@ A review found the page hard to tell apart from other agency sites, and found th
 - Section eyebrows in tracked capitals and the one serif accent per heading.
 - Navy-tinted lift shadows and small hover rises on cards and buttons.
 - The established-service dot and AI-extension ring, which differ in shape as well as colour.
+
+## Addendum 2026-12-09 (4) · Polish pass
+
+A visual-only refinement (no copy changes, user decision). The world, palette, type and section grammar are unchanged.
+
+- **Statement headings.** The short poster-sized H2s (intro, AI, industries) had drifted to 74, 60 and 64px. They now share one token, `--ux-statement: clamp(38px, 4.4vw, 60px)`, line-height 1.04, tracking -0.036em, balanced wrapping. Regular section H2s keep `.ux-h2`.
+- **Hero glows restored.** The Work gallery's morphing blobs and the hero's background glows both used `.ux-blob`, so the gallery rules overwrote the hero and put a large blob behind the headline. The gallery blobs are now `.ux-gblob`; the hero shows its intended corner frost glows again.
+- **Logo strip.** Each client logo carries `--logo-h` so the strip reads at one optical weight (dense wordmarks shorter, light emblems taller).
+- **Hero proof.** The third cell reads "Odoo / official partner", so the bold slot holds a name, like the figures beside it.
+- **Phones.** The hero eyebrow breaks after "Software engineering" instead of leaving a lone "·"; the Why stat cards stay two-up down to 320px; the healthcare "Lead specialty" tag moves to the top-right so it clears the "Patient data" chip.
+- **Small fixes.** Service cards' hover "Explore" is sentence case (uppercase stays with labels only). The intro card title has a 1.2 line-height. Centred ledes are balanced, and the Services lede gives each sentence its own line. "G-9/1" never breaks across lines. The HMS360 reservations mock has three more rooms, so the window isn't half empty. The Why stat cards are valid `<dl>` markup (number and note are both `<dd>`).

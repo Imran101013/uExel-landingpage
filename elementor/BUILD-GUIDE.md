@@ -92,7 +92,7 @@ Container {ux-hero}                      ← no ux-section (hero has its own pad
 ├─ HTML [snippet: hero-bg]               ← optional: copy the .ux-hero__bg div from index.html
 └─ Container {ux-wrap ux-hero__grid}
    ├─ Container {ux-hero__copy}
-   │  ├─ [W: Heading p]   {ux-eyebrow}   "Software engineering · AI integration · Since 2011"
+   │  ├─ [W: Heading p]   {ux-eyebrow}   Software engineering<span class="ux-eyebrow__sep"> · </span>AI integration · Since 2011   ← the span becomes a line break on phones, so no line ends on a lone "·"
    │  ├─ [W: Heading h1]  {ux-display}   Custom software, ERP and healthcare systems, <span class="ux-accent">engineered</span> to last.
    │  ├─ [W: Text Editor] {ux-lede}
    │  ├─ Container {ux-actions}  → [W: Button {ux-btn--dark}] [W: Button {ux-btn--line}]
@@ -160,7 +160,7 @@ Container {ux-section ux-section--cloud ux-work}
 ```
 Container {ux-section ux-section--night ux-services} › Container {ux-wrap}
 ├─ Container {ux-shead ux-stagger}: [Heading h2 {ux-shead__title ux-reveal}] (icon span + text) · [Heading p {ux-shead__aside ux-reveal}]
-├─ [W: Text Editor] {ux-services__ask ux-reveal}   "Where do you need help right now? …"
+├─ [W: Text Editor] {ux-services__ask ux-reveal}   Where do you need help right now? <span>Where AI has a genuine job to do, we build it in.</span>   ← the span puts each sentence on its own line
 ├─ Grid container 3 cols {ux-bento ux-stagger}
 │  └─ 6 × Container {ux-bx ux-spot ux-reveal}
 │       ├─ Container {ux-bx__top}: [Icon {ux-bx__ic}] [Heading p {ux-bx__n}] "01"
